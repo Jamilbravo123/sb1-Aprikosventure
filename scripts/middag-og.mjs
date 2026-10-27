@@ -7,8 +7,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://aprikosventure.com';
 const TITLE = 'Invitasjon til investormiddag · Mashwara';
-const DESC = 'Vi har bygget. Nå skal vi skalere. Torsdag 5. november kl. 18.00 på Lysaker.';
-const IMAGE = `${SITE}/middag/og.png?v=1`;
+const DESC = 'Vi har bygget. Nå skal vi skalere. Torsdag 5. november kl. 18.00 i Vika, Oslo.';
+const IMAGE = `${SITE}/middag/og.png?v=2`;
 
 const html = readFileSync('dist/index.html', 'utf8');
 
