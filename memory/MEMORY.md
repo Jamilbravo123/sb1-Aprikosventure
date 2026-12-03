@@ -4,6 +4,7 @@
 - [Investor pre-registration + deck](project_investor_registration.md) — ⚠️ deck STENGT 2026-08-10 (`DECK_ACCESS_OPEN=false` i `src/constants/deck.ts`); wizard lagrer kun kontaktinfo, gjenåpning = sett flagget til true
 - [aprikos-hq = kilde til sannhet](reference_aprikos_hq.md) — selskapsfakta/porteføljestatus/nettside-avvik; kanoniske tall 9/6/3/5+
 - [Kontaktskjema / EmailJS](reference_contact_form_emailjs.md) — nøkler i Netlify-env (ikke repo); 412 «Invalid grant» = koble Outlook til på nytt i EmailJS
+- [Domene og DNS](reference_domene_dns.md) — domenet hos Hostinger, siden på Netlify; «ikke privat»-feil = DNS peker til Hostinger-CDN
 - [Company profile](company-profile.md) — org.nr, nøkkelpersoner, portefølje, milepæler
 - [Porteføljeendringer okt 2026](project_portefolje_oktober_2026.md) — 4 vertikaler (ny PropTech: TomErik), Mashwara MED + Aprikos Medical i Health Tech, nayapaisa.pk beholdes bevisst (tross NOC-regel), Kinetic uten Venturetoken
 - [Hero-tagline copy-beslutning](copy_hero_tagline.md) — «Regulated Industries, Frontier Markets» (2026-08-10); ikke gjeninnfør «hard markets»
