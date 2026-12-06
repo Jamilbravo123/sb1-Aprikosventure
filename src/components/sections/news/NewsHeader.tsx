@@ -8,8 +8,8 @@ export default function NewsHeader() {
         </h2>
         <div className="h-1 w-full bg-gradient-to-r from-transparent via-[#C9935E] to-transparent rounded-full mt-3" />
       </div>
-      <p className="mt-6 text-lg leading-8 text-slate-400 max-w-2xl mx-auto">
-        News, milestones, and updates from across the Aprikos Venture ecosystem.
+      <p className="mt-6 text-lg leading-8 text-neutral-400 max-w-2xl mx-auto">
+        Licenses, launches and partnerships across the portfolio.
       </p>
     </div>
   );

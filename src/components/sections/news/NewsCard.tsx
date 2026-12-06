@@ -30,7 +30,7 @@ export default function NewsCard({ item }: NewsCardProps) {
         </h3>
 
         {/* Summary */}
-        <p className="text-sm text-slate-400 leading-relaxed flex-1">
+        <p className="text-sm text-neutral-400 leading-relaxed flex-1">
           {item.summary}
         </p>
 

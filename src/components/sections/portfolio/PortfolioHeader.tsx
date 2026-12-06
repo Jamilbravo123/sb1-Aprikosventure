@@ -10,8 +10,8 @@ export default function PortfolioHeader() {
         </h2>
         <div className="h-1 w-full bg-gradient-to-r from-transparent via-gold to-transparent rounded-full mt-3" />
       </div>
-      <p className="mt-6 text-lg leading-8 text-slate-400 max-w-2xl mx-auto text-pretty">
-        Building and investing across four core verticals where technology meets opportunity.
+      <p className="mt-6 text-lg leading-8 text-neutral-400 max-w-2xl mx-auto text-pretty">
+        Nine companies across four regulated verticals, each co-founded and operated alongside its founders.
       </p>
     </div>
   );

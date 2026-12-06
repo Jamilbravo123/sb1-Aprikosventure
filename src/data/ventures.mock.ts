@@ -1,9 +1,9 @@
 import type { Venture, TeamMember, VentureKind, Industry, Country, Market, VentureStatus, OwnershipType } from '../types/dashboard';
 const shippingxLogo = '/social/shippingx-logo3-trimmed.png';
 import codeEntropyLogo from '../assets/images/code-entropy-logo.webp';
-const venturetoken3dIcon = '/social/venturetoken-3dicon.png';
+const venturetokenMark = '/social/venturetoken-mark-line.svg';
 import balderxLogo from '../assets/images/balderx-logo.png';
-import aprikosMedicalLogo from '../assets/images/aprikosmedical-logo.png';
+const aprikosMedicalLogo = '/social/aprikosmedical-logo-white.svg';
 
 // =============================================================================
 // VENTURES - Our Venture Structure
@@ -13,6 +13,8 @@ export const ventures: Venture[] = [
   // VENTURE: Mashwara AI
   {
     id: 'mashwara-ai',
+    proof: '1,000+ doctors onboarded',
+    regions: 'PK',
     name: 'Mashwara AI',
     tagline: 'AI-driven healthcare solutions for emerging markets',
     kind: 'venture',
@@ -22,7 +24,7 @@ export const ventures: Venture[] = [
     status: 'building',
     ownershipType: 'core',
     aprikosRole: 'Venture Builder',
-    logo: '/social/mashwara_bot.png',
+    logo: '/social/mashwara-wordmark-trimmed.png',
     links: [
       { label: 'Website', url: 'https://mashwara.ai', type: 'website' }
     ],
@@ -36,6 +38,8 @@ export const ventures: Venture[] = [
   // VENTURE: ShippingX
   {
     id: 'shippingx',
+    proof: 'BaFin tied agent via BMCP',
+    regions: 'NO · EU',
     name: 'ShippingX',
     tagline: 'Tokenized maritime debt for professional investors',
     kind: 'venture',
@@ -59,6 +63,8 @@ export const ventures: Venture[] = [
   // VENTURE: Venturetoken
   {
     id: 'venturetoken',
+    proof: 'Listed on NBX',
+    regions: 'NO',
     name: 'Venturetoken',
     tagline: "Norway's first MiCA-notified utility token",
     kind: 'venture',
@@ -68,7 +74,7 @@ export const ventures: Venture[] = [
     status: 'live',
     ownershipType: 'core',
     aprikosRole: 'Venture Builder · Operating Partner',
-    logo: venturetoken3dIcon,
+    logo: venturetokenMark,
     links: [
       { label: 'Website', url: 'https://venturetoken.io', type: 'website' }
     ],
@@ -102,6 +108,7 @@ export const ventures: Venture[] = [
   // VENTURE: Nayapaisa
   {
     id: 'nayapaisa',
+    regions: '',
     name: 'Nayapaisa',
     tagline: 'Digital asset exchange',
     kind: 'venture',
@@ -116,13 +123,15 @@ export const ventures: Venture[] = [
       { label: 'Website', url: 'https://nayapaisa.pk', type: 'website' }
     ],
     jvPartner: { name: 'NBX', url: 'https://nbx.com', logo: '/social/nbx-logo.svg' },
-    statusText: 'LOI signed',
-    details: { highlights: ['50/50 joint venture with NBX', 'Letter of intent signed', 'Subject to definitive agreements and regulatory approval'] },
+    statusText: 'JV signed',
+    details: { highlights: ['50/50 joint venture with NBX', 'Joint venture agreement signed', 'NOC application filed, subject to regulatory approval'] },
   },
 
   // VENTURE: Mashwara MED
   {
     id: 'mashwara-med',
+    proof: 'Licensed distributor, Punjab',
+    regions: 'PK',
     name: 'Mashwara MED',
     tagline: 'Licensed health product distributor and online marketplace',
     kind: 'venture',
@@ -144,6 +153,7 @@ export const ventures: Venture[] = [
   // VENTURE: Aprikos Medical
   {
     id: 'aprikos-medical',
+    regions: 'NO · Global',
     name: 'Aprikos Medical',
     tagline: 'MDR-certified Norwegian medical device manufacturer',
     kind: 'venture',
@@ -165,6 +175,8 @@ export const ventures: Venture[] = [
   // VENTURE: Pharmesa
   {
     id: 'pharmesa',
+    proof: 'Proponent in Norwegian pharmacies',
+    regions: 'NO · PK',
     name: 'Pharmesa',
     tagline: 'Pharmaceutical launch platform MENA-SA',
     kind: 'venture',
@@ -183,6 +195,8 @@ export const ventures: Venture[] = [
   // VENTURE: TomErik
   {
     id: 'tomerik',
+    proof: 'Checks IFC models against TEK17',
+    regions: 'NO',
     name: 'TomErik',
     tagline: 'AI property adviser for buying, building and selling in Norway',
     kind: 'venture',
@@ -204,6 +218,7 @@ export const ventures: Venture[] = [
   // VENTURE: Kinetic
   {
     id: 'kinetic-energy',
+    regions: 'PK',
     name: 'Kinetic',
     tagline: 'Performance drink',
     kind: 'venture' as VentureKind,

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Flat line version of the Venturetoken mark (same geometry as src/assets/images/venturetoken-logo.svg) -->
+  <g transform="rotate(45 32 32)" stroke="#F97316" stroke-width="3.2">
+    <rect x="9" y="9" width="46" height="46" rx="11"/>
+    <rect x="17.5" y="17.5" width="29" height="29" rx="7"/>
+  </g>
+  <g transform="rotate(45 32 32)" fill="#F97316">
+    <rect x="24.2" y="22" width="3.4" height="20" rx="1.7"/>
+    <rect x="36.4" y="22" width="3.4" height="20" rx="1.7"/>
+  </g>
+</svg>

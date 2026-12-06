@@ -8,8 +8,8 @@ export default function TeamHeader() {
         </h2>
         <div className="h-1 w-full bg-gradient-to-r from-transparent via-[#C9935E] to-transparent rounded-full mt-3" />
       </div>
-      <p className="mt-6 text-lg leading-7 text-slate-400">
-        Meet the dedicated team driving innovation and fostering growth at Aprikos Venture.
+      <p className="mt-6 text-lg leading-7 text-neutral-400">
+        The operators behind every company in the portfolio, from first license to first customer.
       </p>
     </div>
   );

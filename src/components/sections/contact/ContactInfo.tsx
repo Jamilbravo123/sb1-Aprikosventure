@@ -28,14 +28,14 @@ export default function ContactInfo() {
               {item.link ? (
                 <a
                   href={item.link}
-                  className="mt-1 text-slate-400 hover:text-[#C9935E] transition-colors duration-200"
+                  className="mt-1 text-neutral-400 hover:text-[#C9935E] transition-colors duration-200"
                   target={item.link.startsWith('http') ? '_blank' : undefined}
                   rel={item.link.startsWith('http') ? 'noopener noreferrer' : undefined}
                 >
                   {item.details}
                 </a>
               ) : (
-                <p className="mt-1 text-slate-400">{item.details}</p>
+                <p className="mt-1 text-neutral-400">{item.details}</p>
               )}
             </div>
           </div>

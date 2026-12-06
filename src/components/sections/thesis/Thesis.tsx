@@ -4,7 +4,7 @@ import { gsap, ScrollTrigger } from '../../../lib/gsap';
 import brochureImg from '../../../assets/images/hero/brochure-picture.webp';
 
 const partners: { name: string; note: string; logo?: string; url?: string }[] = [
-  { name: 'NBX', note: 'Nayapaisa · LOI signed', logo: '/social/nbx-logo.svg', url: 'https://nbx.com' },
+  { name: 'NBX', note: 'Nayapaisa · JV signed', logo: '/social/nbx-logo.svg', url: 'https://nbx.com' },
   { name: 'Pharma Nordic', note: 'JV partner · Pharmesa', logo: '/social/pharma-nordic-logo.png', url: 'https://pharmanordic.no' },
   { name: 'BMCP GmbH', note: 'BaFin-regulated · ShippingX' },
 ];

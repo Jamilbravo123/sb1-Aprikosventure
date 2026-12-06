@@ -74,8 +74,15 @@ export interface Venture {
   // Product flavor shown as a small chip on the venture card (consumer brands)
   flavor?: string;
 
-  // Launch window rendered as an elegant italic caption on the venture card
+  // Launch window, shown in the card's status chip («Launching H1 2027»)
   launchDate?: string;
+
+  // One verifiable proof point shown next to the status chip on the venture card
+  proof?: string;
+
+  // Markets shown as text codes on the card («NO · EU»). Text, not emoji flags:
+  // Windows renders flag emoji as plain letters. Empty string = show nothing.
+  regions?: string;
 
   // Sensitive details (kun i modal accordion)
   details?: VentureDetails;

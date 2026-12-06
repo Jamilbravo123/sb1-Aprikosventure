@@ -58,7 +58,7 @@ export default function TeamMemberCard({ name, role, image, bio, shortBio, socia
         </div>
       </div>
       {shortBio && (
-        <p className="mt-3 w-64 mx-auto text-[13px] leading-relaxed text-slate-400">
+        <p className="mt-3 w-64 mx-auto text-[13px] leading-relaxed text-neutral-400">
           {shortBio}
         </p>
       )}

@@ -3,6 +3,8 @@ import { useGSAP } from '@gsap/react';
 import { gsap } from '../../../lib/gsap';
 import HeroHeading from './HeroHeading';
 
+const PROOF_POINTS = ['MiCA-notified token', 'Listed on NBX', 'MDR-certified devices', 'BaFin tied agent'];
+
 export default function HeroContent() {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -23,7 +25,7 @@ export default function HeroContent() {
     <div ref={containerRef} className="relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 text-center">
       <div className="hero-fade flex flex-col items-center gap-1.5 mb-6">
         <span className="text-gold text-[10px] sm:text-[11px] tracking-[2.5px] sm:tracking-[5px] uppercase">
-          Regulated Industries, Frontier Markets
+          Regulated Industries,<br className="sm:hidden" /> Frontier Markets
         </span>
         <span className="text-[#808080] text-[9px] sm:text-[10px] tracking-[3px] sm:tracking-[4px] uppercase">
           Oslo | Berlin | Lahore
@@ -51,10 +53,18 @@ export default function HeroContent() {
         </a>
       </div>
 
-      <div className="hero-fade hidden sm:flex mt-16 flex-col items-center gap-2">
-        <span className="text-[#333] text-[10px] tracking-[3px] uppercase">Scroll</span>
-        <div className="w-px h-8 bg-gradient-to-b from-gold/40 to-transparent" />
-      </div>
+      {/* Proof line: regulatory milestones that are verifiable on the cards below */}
+      <ul
+        aria-label="Regulatory milestones"
+        className="hero-fade mt-14 flex flex-wrap justify-center gap-x-7 gap-y-3 max-w-[760px]"
+      >
+        {PROOF_POINTS.map((point) => (
+          <li key={point} className="flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#9a9a9a]">
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-gold" />
+            {point}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

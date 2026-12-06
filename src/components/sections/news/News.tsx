@@ -6,7 +6,6 @@ import { useNews } from '../../../hooks/useNews';
 import NewsHeader from './NewsHeader';
 import NewsSkeleton from './NewsSkeleton';
 import type { NewsItem } from '../../../types/news';
-import { categoryLabels, categoryColors } from '../../../types/news';
 
 // Map news titles to venture names for the feed
 const ventureFromTitle: Record<string, string> = {
@@ -18,6 +17,7 @@ const ventureFromTitle: Record<string, string> = {
   Kinetic: 'Kinetic',
   Venturetoken: 'Venturetoken',
   Pharmesa: 'Pharmesa',
+  'Aprikos Venture': 'Aprikos Venture',
 };
 
 function getVentureName(title: string): string | null {
@@ -79,6 +79,16 @@ function SecondaryCard({ item }: { item: NewsItem }) {
   const venture = getVentureName(item.title);
   return (
     <article className="news-card group rounded-xl bg-[#141420]/30 border border-white/[0.04] p-5 sm:p-7 transition-all duration-400 hover:border-gold/15 hover:bg-[#141420]/50 hover:-translate-y-1">
+      {item.image_url && (
+        <div className="-mx-5 -mt-5 sm:-mx-7 sm:-mt-7 mb-5 aspect-[16/9] overflow-hidden rounded-t-xl">
+          <img
+            src={item.image_url}
+            alt={item.title}
+            loading="lazy"
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        </div>
+      )}
       <div className="flex items-center gap-2 mb-3 sm:mb-4">
         {venture && <span className="text-gold text-[10px] font-semibold tracking-wider uppercase">{venture}</span>}
         {venture && <span className="text-[#333]">·</span>}

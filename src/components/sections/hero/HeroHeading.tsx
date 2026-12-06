@@ -9,7 +9,8 @@ const HOLD_DELAY = 1400;  // ms to hold completed word
 
 export default function HeroHeading() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [displayText, setDisplayText] = useState('');
+  // Start with the first word already typed, so the box is never empty on first paint
+  const [displayText, setDisplayText] = useState(ROTATION_WORDS[0]);
   const [isDeleting, setIsDeleting] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
   const [cursorVisible, setCursorVisible] = useState(true);

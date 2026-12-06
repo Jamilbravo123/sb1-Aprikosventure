@@ -21,12 +21,17 @@ export const highlights: Highlight[] = [
   },
   {
     mark: 'NBX × Aprikos',
-    text: 'Letter of intent signed for a regulated digital asset exchange',
+    text: 'Joint venture agreement signed for a regulated digital asset exchange',
   },
   {
     mark: 'ShippingX',
     text: 'First tokenized issuance Q4 2026',
     href: 'https://shippingx.io',
+  },
+  {
+    mark: 'TomErik',
+    text: 'AI property adviser, in pilot with selected customers',
+    href: 'https://tomerik.com',
   },
   {
     mark: 'Kinetic',

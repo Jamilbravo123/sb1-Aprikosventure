@@ -85,3 +85,4 @@ Hero → Portfolio (horizontal rows with accordion on mobile) → Venture Model 
 - User often gets ChatGPT feedback — evaluate critically, only implement what adds value
 - [Investormiddag /middag](project_middag.md) — personlige lenker, RLS/RPC, e-postvarsel; kjør SQL direkte, ikke `db push`
 - [Teamportretter](reference_team_portretter.md) — felles bakgrunn/utsnitt; nye portretter kjøres gjennom `scripts/team-portrait.swift`
+- [Presentasjonsløft des. 2026](project_presentasjonsloft_2026_12.md) — ensartede logoer, status+bevis på kort, bevislinje i hero; åpne: gamle nyheter, markedsfortelling
