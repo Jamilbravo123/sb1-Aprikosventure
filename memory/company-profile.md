@@ -7,8 +7,8 @@
 - **Parent:** Nordic Legacy AS (holding ~10 companies)
 
 ## Key People
-- **Jamil Rehman** - Working Chairman & Founder
-- **Sara Rana** - Co-Founder (communications, ecosystem, product)
+- **Jamil Rehman** - Founder & Chairman (ikke lenger CEO; nettsiden oppdatert 2026-12-06)
+- **Sara Rana** - Co-Founder & CEO (fra des. 2026; tidligere communications, ecosystem, product)
 - **Robert Lyngmoe** - Finance & Operations / CCO Aprikos Medical
 - **Noman Ahmed** - Co-Founder & CEO Code Entropy / Mashwara AI
 - **Elise Thorsnes** - Venturetoken Ambassador (Norway's top female footballer)

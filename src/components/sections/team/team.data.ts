@@ -9,7 +9,7 @@ import robertPortrait from '../../../assets/images/hero/robert.jpeg';
 export const teamMembers: TeamMember[] = [
   {
     name: 'Jamil Rehman',
-    role: 'Founder & CEO',
+    role: 'Founder & Chairman',
     image: joniPortrait,
     bio: 'Serial entrepreneur with 15+ years of experience in technology and venture building.',
     shortBio: 'Entrepreneur focused on AI, digital assets and cross-border ventures.',
@@ -20,7 +20,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: 'Sara Rana',
-    role: 'Co-founder & Venture Builder',
+    role: 'Co-founder & CEO',
     image: saraPortrait,
     bio: 'Masters in Data Science with a passion for innovation and entrepreneurship.',
     shortBio: 'Technology-driven brand and growth strategist.',
