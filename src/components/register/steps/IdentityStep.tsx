@@ -70,7 +70,7 @@ export default function IdentityStep({ data, onUpdate, onNext, onBack }: StepPro
           value={data.email}
           onChange={(e) => onUpdate({ email: e.target.value })}
         />
-        <div className="sm:col-span-2 flex" style={{ gap: 0 }}>
+        <div className="deck-field-join sm:col-span-2 flex" style={{ gap: 0 }}>
           <select
             className="deck-field"
             value={dialCode}

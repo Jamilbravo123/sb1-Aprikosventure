@@ -380,3 +380,17 @@ select.deck-field option {
 .register-page .deck-facts {
   font-family: var(--deck-f-body);
 }
+
+/* Dial code + phone number read as one control */
+.register-page .deck-field-join > :first-child {
+  border-radius: 6px 0 0 6px;
+}
+.register-page .deck-field-join > :last-child {
+  border-radius: 0 6px 6px 0;
+}
+/* The Enter hint only makes sense with a keyboard */
+@media (hover: none) {
+  .register-page .wizard-enter-hint {
+    display: none;
+  }
+}

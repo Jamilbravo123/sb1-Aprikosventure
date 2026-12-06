@@ -18,7 +18,7 @@ export default function ContactInfo() {
           <dt className="w-24 flex-shrink-0 text-[14px] text-ash">{item.title}</dt>
           <dd className="text-[17px] text-paper">
             {item.link ? (
-              <a href={item.link} className="transition-colors hover:text-gold-light">
+              <a href={item.link} className="-my-3 inline-flex min-h-11 items-center transition-colors hover:text-gold-light">
                 {item.details}
               </a>
             ) : (

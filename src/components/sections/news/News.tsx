@@ -42,7 +42,7 @@ function SourceLink({ url }: { url?: string }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-gold transition-colors hover:text-gold-light"
+      className="-my-3 inline-flex min-h-11 items-center gap-1.5 text-[13.5px] font-medium text-gold transition-colors hover:text-gold-light"
     >
       Source <ArrowUpRight className="h-3.5 w-3.5" />
     </a>

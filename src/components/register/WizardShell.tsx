@@ -79,7 +79,7 @@ export default function WizardShell({
           </button>
         </div>
         <span
-          className="mt-4"
+          className="wizard-enter-hint mt-4"
           style={{
             fontSize: '12px',
             color: 'var(--deck-ink-faintest)',

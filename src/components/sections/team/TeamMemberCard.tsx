@@ -1,7 +1,8 @@
 import { Linkedin, Instagram, Mail } from 'lucide-react';
 import type { TeamMember } from './types';
 
-const iconLink = '-m-1.5 p-1.5 text-ash transition-colors hover:text-gold-light';
+// 44px tap area around a 16px icon; the negative margin keeps the layout footprint at icon size
+const iconLink = '-m-3.5 inline-flex h-11 w-11 items-center justify-center text-ash transition-colors hover:text-gold-light';
 
 export default function TeamMemberCard({ name, role, image, bio, shortBio, social }: TeamMember) {
   return (
@@ -23,7 +24,7 @@ export default function TeamMemberCard({ name, role, image, bio, shortBio, socia
       <p className="mt-1 text-[13.5px] text-gold-light">{role}</p>
       {shortBio && <p className="mt-3 text-[13.5px] leading-[1.6] text-mist">{shortBio}</p>}
 
-      <div className="mt-auto flex gap-4 pt-4">
+      <div className="mt-auto flex gap-7 pt-4">
         {social.linkedin && (
           <a href={social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${name} on LinkedIn`} className={iconLink}>
             <Linkedin className="h-4 w-4" />

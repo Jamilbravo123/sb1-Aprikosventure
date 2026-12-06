@@ -1,6 +1,7 @@
 import { Linkedin, Instagram } from 'lucide-react';
 
-const linkClass = 'text-[14px] text-mist transition-colors hover:text-gold-light';
+const linkClass = '-my-3 inline-flex min-h-11 items-center text-[14px] text-mist transition-colors hover:text-gold-light';
+const iconClass = '-m-[13px] inline-flex h-11 w-11 items-center justify-center text-mist transition-colors hover:text-gold-light';
 
 export default function Footer() {
   return (
@@ -27,7 +28,7 @@ export default function Footer() {
               href="https://www.linkedin.com/company/aprikos-venture/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-mist transition-colors hover:text-gold-light"
+              className={iconClass}
             >
               <span className="sr-only">LinkedIn</span>
               <Linkedin className="h-[18px] w-[18px]" />
@@ -36,7 +37,7 @@ export default function Footer() {
               href="https://www.instagram.com/aprikosventure/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-mist transition-colors hover:text-gold-light"
+              className={iconClass}
             >
               <span className="sr-only">Instagram</span>
               <Instagram className="h-[18px] w-[18px]" />
