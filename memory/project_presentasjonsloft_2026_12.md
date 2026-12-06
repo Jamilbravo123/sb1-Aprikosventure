@@ -29,7 +29,8 @@ kontaktundertekster). US-staving («license»). Undertekst-farge byttet fra blå
 
 **Åpne punkter (brukerens valg):**
 - Markedsfortelling: «Two Markets»-tittelen er fjernet (2026-12-06); «Oslo | Berlin | Lahore» vs. «6 markets» står fortsatt åpent.
-- Teamtitler er ujevne; BMCP vises som tekst (ingen logo).
+- ✅ Teamtitler ryddet 2026-12-06: Farooq og Vishal «Partner & Venture Builder», Robert «Venture Builder».
+- BMCP vises som tekst — logo kun hvis BMCP selv sender den (regulert selskap, krever tillatelse).
 
 Relatert: [[project-portefolje-oktober-2026]], [[copy-hero-tagline]], [[reference-team-portretter]]
 

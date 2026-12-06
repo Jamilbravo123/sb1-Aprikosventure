@@ -41,7 +41,7 @@ export const teamMembers: TeamMember[] = [
   },
   {
     name: 'Dr. Farooq Maqsood',
-    role: 'Co-founder & Venture Builder',
+    role: 'Partner & Venture Builder',
     image: farooqPortrait,
     bio: 'Farooq brings extensive clinical experience and domain expertise to spearhead our health innovation ventures.',
     shortBio: 'Clinical expert bridging healthcare and technology.',
