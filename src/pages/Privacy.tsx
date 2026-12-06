@@ -8,7 +8,7 @@ const sections = [
   {
     title: 'Who we are',
     body: [
-      'Aprikos Venture AS (org. no. 926 056 743, Nordalveien 8B, 0580 Oslo, Norway) is the controller for the personal data described in this notice. Questions about privacy can be sent to contact@aprikosventure.com.',
+      'Aprikos Venture AS (org. no. 926 056 743, Karvesvingen 5, 0579 Oslo, Norway) is the controller for the personal data described in this notice. Questions about privacy can be sent to contact@aprikosventure.com.',
     ],
   },
   {

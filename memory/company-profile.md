@@ -2,7 +2,7 @@
 
 ## Core Info
 - **Org:** 926 056 743 | Registered Nov 2020 (founded 2019)
-- **Address:** Nordalveien 8B, 0580 Oslo (Brreg forretningsadresse; brukes på nettsiden fra 2026-10-21 — Lørenveien 73a er utgått)
+- **Address:** Karvesvingen 5, 0579 Oslo (oppgitt av Jamil 2026-12-06; erstatter Nordalveien 8B og Lørenveien 73a. Ikke kontrollert mot Brreg)
 - **Type:** Cross-border venture studio (Norway <-> Pakistan/MESA)
 - **Parent:** Nordic Legacy AS (holding ~10 companies)
 

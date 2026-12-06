@@ -14,7 +14,7 @@ export default function Footer() {
               Org. no. 926 056 743 MVA
               <br className="sm:hidden" />
               <span className="hidden sm:inline"> · </span>
-              Nordalveien 8B, 0580 Oslo, Norway
+              Karvesvingen 5, 0579 Oslo, Norway
             </p>
           </div>
           <nav aria-label="Footer" className="flex items-center gap-7">

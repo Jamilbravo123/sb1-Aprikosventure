@@ -30,7 +30,7 @@ metadata:
 Relatert: [[reference-aprikos-hq]], [[project-investor-registration]]
 
 ## Tillitsgjennomgang 2026-10-21
-- Adresse overalt = **Brreg: Nordalveien 8B, 0580 Oslo** (Jamils valg). Footer: org.nr. 926 056 743 MVA.
+- Adresse overalt = **Karvesvingen 5, 0579 Oslo** (ny fra 2026-12-06; tidligere Nordalveien 8B). Footer: org.nr. 926 056 743 MVA.
 - `/privacy` laget (`src/pages/Privacy.tsx`) — var tom side i prod. Lagringstider (24 mnd) er forslag Jamil bør bekrefte.
 - Dubai fjernet fra hero og mobilmeny («vi er ikke lenger der»).
 - Partnerrad i Thesis: NBX (Nayapaisa · LOI signed), Pharma Nordic (JV · Pharmesa), BMCP GmbH (BaFin · ShippingX, uten lenke — URL ukjent).

@@ -6,7 +6,7 @@ const contactDetails = [
   },
   {
     title: 'Address',
-    details: 'Nordalveien 8B, 0580 Oslo, Norway',
+    details: 'Karvesvingen 5, 0579 Oslo, Norway',
   },
 ];
 
