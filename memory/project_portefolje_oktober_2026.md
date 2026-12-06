@@ -43,7 +43,7 @@ Relatert: [[reference-aprikos-hq]], [[project-investor-registration]]
 
 ## Pause-sjekkpunkt 2026-10-21 (alt pushet og live, siste commit `58599b3`)
 Åpne punkter:
-- **«6 Markets»** står urørt — Jamil sjekker selv hvilke seks markeder (Dubai er ute).
+- ~~**«6 Markets»**~~ ✅ 2026-12-06: fjernet fra forsiden, «3 Countries» på investorsiden (Norge, Tyskland via ShippingX Platform GmbH, Pakistan) — samsvarer med hero «Oslo | Berlin | Lahore».
 - ~~**NBX-JV**~~ ✅ 2026-12-06: NBX og Aprikos børsmeldte 2026-11-09 at JV-avtalen er signert og NOC-søknaden sendt (inderes.fi/NBX). Kort, stripe, partnerrad og index.html sier nå «JV signed»; JV-nyhet ligger klar som utkast.
 - **Sikkerhet (utenfor nettsiden):** en Django `SECRET_KEY` for marketplaceBE ligger i klartekst i en Slack-DM (Umair, 2026-07-23) — bør roteres.
 - aprikos-hq `ops/nettside-avvik.md` er utdatert (sier Aprikos Medical fjernet, 3 vertikaler, Dubai) — ikke oppdatert herfra.

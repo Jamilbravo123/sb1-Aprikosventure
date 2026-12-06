@@ -11,7 +11,6 @@ const partners: { name: string; note: string; logo?: string; url?: string }[] = 
 
 const stats = [
   { value: 9, label: 'Ventures' },
-  { value: 6, label: 'Markets' },
   { value: 4, label: 'Verticals' },
   { value: 5, label: 'Years Building', suffix: '+' },
 ];
@@ -82,7 +81,7 @@ export default function Thesis() {
 
         {/* TODO: Add founder image once photo is confirmed */}
 
-        <div className="thesis-animate grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-12 max-w-[500px] sm:max-w-none mx-auto">
+        <div className="thesis-animate grid grid-cols-3 gap-6 sm:gap-12 max-w-[760px] mx-auto">
           {stats.map((s) => (
             <div key={s.label} className="text-center">
               <div
