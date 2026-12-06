@@ -6,7 +6,7 @@ const iconLink = '-m-3.5 inline-flex h-11 w-11 items-center justify-center text-
 
 export default function TeamMemberCard({ name, role, image, bio, shortBio, social }: TeamMember) {
   return (
-    <article className="group flex h-full flex-col">
+    <article className="group flex h-full flex-col max-lg:text-center">
       <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-[#18213a]">
         <img
           className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -21,10 +21,10 @@ export default function TeamMemberCard({ name, role, image, bio, shortBio, socia
       </div>
 
       <h3 className="mt-5 text-[17px] font-semibold leading-snug text-paper">{name}</h3>
-      <p className="mt-1 text-[13.5px] text-gold-light">{role}</p>
+      <p className="mt-1 text-[13.5px] text-gold-light max-lg:text-balance">{role}</p>
       {shortBio && <p className="mt-3 text-[13.5px] leading-[1.6] text-mist">{shortBio}</p>}
 
-      <div className="mt-auto flex gap-7 pt-4">
+      <div className="mt-auto flex gap-7 pt-4 max-lg:justify-center">
         {social.linkedin && (
           <a href={social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${name} on LinkedIn`} className={iconLink}>
             <Linkedin className="h-4 w-4" />

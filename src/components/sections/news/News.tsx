@@ -64,16 +64,16 @@ function Meta({ item, className = '' }: { item: NewsItem; className?: string }) 
 
 function FeaturedCard({ item }: { item: NewsItem }) {
   return (
-    <article className="news-card grid gap-x-10 gap-y-5 lg:grid-cols-12">
+    <article className="news-card grid gap-x-10 gap-y-5 max-lg:text-center lg:grid-cols-12">
       <Meta item={item} className="lg:col-span-3" />
       <div className={item.image_url ? 'lg:col-span-5' : 'lg:col-span-9'}>
         <h3
-          className="max-w-[22ch] font-display font-semibold text-paper"
+          className="max-w-[22ch] font-display max-lg:mx-auto max-lg:text-balance font-semibold text-paper"
           style={{ fontSize: 'clamp(1.7rem, 1.2rem + 1.9vw, 2.6rem)', lineHeight: 1.12, letterSpacing: '-0.012em' }}
         >
           {item.title}
         </h3>
-        <p className="mt-5 max-w-[60ch] text-[17px] leading-[1.7] text-mist">{item.summary}</p>
+        <p className="mt-5 max-w-[60ch] text-[17px] leading-[1.7] text-mist max-lg:mx-auto max-lg:text-balance">{item.summary}</p>
         <div className="mt-5">
           <SourceLink url={item.url} />
         </div>
@@ -89,7 +89,7 @@ function FeaturedCard({ item }: { item: NewsItem }) {
 
 function SecondaryCard({ item }: { item: NewsItem }) {
   return (
-    <article className="news-card group">
+    <article className="news-card group max-lg:text-center">
       {item.image_url && (
         <div className="mb-6 aspect-[16/9] overflow-hidden rounded-md border border-hairline bg-white/[0.03]">
           <img
@@ -101,8 +101,8 @@ function SecondaryCard({ item }: { item: NewsItem }) {
         </div>
       )}
       <Meta item={item} />
-      <h3 className="mt-4 max-w-[30ch] text-[20px] font-semibold leading-snug text-paper sm:text-[22px]">{item.title}</h3>
-      <p className="mt-3 hidden max-w-[56ch] text-[15.5px] leading-[1.65] text-mist sm:block">{item.summary}</p>
+      <h3 className="mt-4 max-w-[30ch] max-lg:mx-auto max-lg:text-balance text-[20px] font-semibold leading-snug text-paper sm:text-[22px]">{item.title}</h3>
+      <p className="mt-3 hidden max-w-[56ch] max-lg:mx-auto max-lg:text-balance text-[15.5px] leading-[1.65] text-mist sm:block">{item.summary}</p>
       <div className="mt-4">
         <SourceLink url={item.url} />
       </div>
@@ -112,11 +112,11 @@ function SecondaryCard({ item }: { item: NewsItem }) {
 
 function CompactItem({ item }: { item: NewsItem }) {
   return (
-    <article className="news-card grid gap-x-10 gap-y-3 border-t border-hairline py-7 lg:grid-cols-12">
+    <article className="news-card grid gap-x-10 gap-y-3 border-t border-hairline py-7 max-lg:text-center lg:grid-cols-12">
       <Meta item={item} className="lg:col-span-3" />
       <div className="lg:col-span-9">
-        <h3 className="text-[17px] font-semibold leading-snug text-paper sm:text-[18px]">{item.title}</h3>
-        <p className="mt-2 hidden max-w-[78ch] text-[15px] leading-[1.65] text-mist sm:block">{item.summary}</p>
+        <h3 className="text-[17px] font-semibold leading-snug text-paper max-lg:text-balance sm:text-[18px]">{item.title}</h3>
+        <p className="mt-2 hidden max-w-[78ch] max-lg:mx-auto max-lg:text-balance text-[15px] leading-[1.65] text-mist sm:block">{item.summary}</p>
         <div className="mt-3 empty:hidden">
           <SourceLink url={item.url} />
         </div>

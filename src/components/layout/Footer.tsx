@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer className="bg-dark-primary">
       <div className="shell">
-        <div className="flex flex-col gap-8 border-t border-hairline py-10 md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-col gap-8 border-t border-hairline py-10 max-md:items-center max-md:text-center md:flex-row md:items-start md:justify-between">
           <div>
             <p className="text-[14px] text-paper">&copy; {new Date().getFullYear()} Aprikos Venture AS</p>
             <p className="mt-1.5 text-[13px] leading-relaxed text-ash">
@@ -44,7 +44,7 @@ export default function Footer() {
             </a>
           </nav>
         </div>
-        <p className="max-w-[120ch] pb-12 text-[12px] leading-[1.7] text-ash">
+        <p className="max-w-[120ch] pb-12 text-[12px] leading-[1.7] text-ash max-md:text-center">
           Information on this website is general information about Aprikos Venture and its portfolio companies. It is not
           investment advice and does not constitute an offer to sell, or a solicitation of an offer to buy, any securities,
           crypto-assets or other financial instruments. Crypto-assets carry a high risk of loss. Tokenized instruments

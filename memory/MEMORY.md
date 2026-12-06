@@ -54,6 +54,8 @@
 - Tailwind custom colors: `dark-primary`, `dark-secondary`, `dark-elevated`, `gold`, `gold-light`, `gold-dark`
 - Designløft 2026-12-06: tekstfarger `paper`/`mist`/`ash` + `hairline`; felles klasser i `src/index.css` (`.shell`, `.section`, `.eyebrow`, `.display-title`, `.btn-primary`, `.btn-ghost`); alle seksjoner bruker `common/SectionHeader`. Investor-knappen er `layout/InvestorCta` (`.cta-investor`) — eneste knapp med egen animasjon. Frostet glass kun på sticky nav og bevisbåndet i hero. `/register` følger samme system via `.register-page` i `deck.css` (deck-viser og styreportal urørt)
 
+- Mobil/nettbrett (< lg) er midtstilt overalt (Jamils ønske 2026-12-06) via `max-lg:`-klasser; desktop er venstrestilt. Unntak: skjemaetiketter og personvernteksten
+
 ## HomePage Section Order
 (Portfolio har nå 4 vertikaler — se project_portefolje_oktober_2026.md)
 Hero → Portfolio (horizontal rows with accordion on mobile) → Venture Model (BUILD/INVEST/SCALE timeline) → Thesis (Why Aprikos + stats) → Team → InvestorBand (samme tekst som /register) → News (editorial feed) → Contact

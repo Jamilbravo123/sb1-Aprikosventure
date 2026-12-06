@@ -35,7 +35,7 @@ export default function ContactForm({ formRef, isSubmitting, handleSubmit }: Con
         <button type="submit" disabled={isSubmitting} className="btn-primary disabled:opacity-50">
           {isSubmitting ? 'Sending...' : 'Send Message'}
         </button>
-        <p className="text-[13px] leading-relaxed text-ash">
+        <p className="text-[13px] leading-relaxed text-ash max-sm:text-balance max-sm:text-center">
           We use your details only to reply to you. See our{' '}
           <a href="/privacy" className="underline underline-offset-2 transition-colors hover:text-gold-light">
             Privacy Notice

@@ -40,10 +40,10 @@ export default function ContactSection() {
     <section id="contact" className="section bg-dark-primary">
       <div className="shell">
         <div className="grid gap-y-14 border-t border-hairline pt-6 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:col-span-5">
+          <div className="max-lg:text-center lg:col-span-5">
             <p className="eyebrow">Contact</p>
-            <h2 className="display-title mt-6">Building in a Regulated Market?</h2>
-            <p className="mt-6 max-w-[40ch] text-[17px] leading-[1.65] text-mist">
+            <h2 className="display-title mt-6 max-lg:text-balance">Building in a Regulated Market?</h2>
+            <p className="mt-6 max-w-[40ch] text-[17px] leading-[1.65] text-mist max-lg:mx-auto max-lg:text-balance">
               Founders, investors and partners: tell us what you are working on.
             </p>
             <ContactInfo />

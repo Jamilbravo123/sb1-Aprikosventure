@@ -56,17 +56,17 @@ export default function RegisterLanding() {
 
         <main className="shell flex flex-1 items-center py-12 lg:py-16">
           <div className="grid w-full gap-y-14 lg:grid-cols-12 lg:items-end lg:gap-x-10">
-            <div className="lg:col-span-7">
+            <div className="max-lg:text-center lg:col-span-7">
               <p className="eyebrow">Investor Pre-Registration</p>
 
               <h1
-                className="mt-7 font-display font-semibold text-paper"
+                className="mt-7 font-display font-semibold text-paper max-lg:text-balance"
                 style={{ fontSize: 'clamp(2.5rem, 1rem + 4.6vw, 4.75rem)', lineHeight: 1.02, letterSpacing: '-0.02em' }}
               >
                 Early access to a <em className="whitespace-nowrap text-gold">cross-border</em> venture platform
               </h1>
 
-              <p className="mt-7 max-w-[50ch] text-[18px] leading-[1.65] text-mist">
+              <p className="mt-7 max-w-[50ch] text-[18px] leading-[1.65] text-mist max-lg:mx-auto max-lg:text-balance">
                 A Norway-based venture builder developing technology-driven companies
                 across digital assets, healthcare, and AI.{' '}
                 {DECK_ACCESS_OPEN
@@ -95,7 +95,7 @@ export default function RegisterLanding() {
                       Check your inbox at <strong>{signInEmail}</strong>
                     </p>
                   ) : (
-                    <form onSubmit={handleSignIn} className="flex max-w-[460px] flex-col gap-3 sm:flex-row">
+                    <form onSubmit={handleSignIn} className="flex max-w-[460px] flex-col gap-3 max-lg:mx-auto sm:flex-row">
                       <label htmlFor="sign-in-email" className="sr-only">
                         Your email address
                       </label>
@@ -127,7 +127,7 @@ export default function RegisterLanding() {
               {STATS.map((s) => (
                 <div
                   key={s.l}
-                  className="flex flex-col gap-2 border-t border-hairline py-5 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6 lg:border-b lg:border-t-0 lg:py-5 lg:first:pt-0"
+                  className="flex flex-col gap-2 border-t border-hairline py-5 max-lg:items-center lg:flex-row lg:items-baseline lg:justify-between lg:gap-6 lg:border-b lg:border-t-0 lg:py-5 lg:first:pt-0"
                 >
                   <dt className="order-2 text-[14px] text-mist">{s.l}</dt>
                   <dd className="order-1 font-display text-[44px] font-medium leading-none lining-nums tabular-nums text-gold-light lg:text-[56px]">
@@ -141,7 +141,7 @@ export default function RegisterLanding() {
 
         <footer className="shell">
           <div className="border-t border-hairline" />
-          <p className="max-w-[90ch] py-6 text-[12.5px] leading-[1.7] text-ash">
+          <p className="max-w-[90ch] py-6 text-[12.5px] leading-[1.7] text-ash max-lg:mx-auto max-lg:text-balance max-lg:text-center">
             This opportunity is directed at professional and qualified investors only.
             Minimum commitment €100,000. This is not a public offering and does not
             constitute investment advice or a solicitation to invest.

@@ -411,6 +411,13 @@
   font-size: 15px;
   gap: 0.75rem;
 }
+/* The label never wraps, so the smallest phones get a tighter button that fits its card */
+@media (max-width: 359px) {
+  .cta-investor--xl {
+    padding: 1rem;
+    font-size: 13px;
+  }
+}
 
 /* Solid version: the primary action on /register starts filled and brightens on hover */
 .cta-investor--solid {

@@ -47,7 +47,7 @@ export default function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) 
         {links.map(({ href, label }) => (
           <button
             key={href}
-            className="border-b border-hairline py-5 text-left font-display text-[28px] font-semibold text-paper transition-colors hover:text-gold-light"
+            className="border-b border-hairline py-5 text-center font-display text-[28px] font-semibold text-paper transition-colors hover:text-gold-light"
             onClick={() => {
               onClose();
               const element = document.querySelector(href);

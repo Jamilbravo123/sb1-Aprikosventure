@@ -2,7 +2,7 @@ import codeEntropyLogo from '../../../assets/images/code-entropy-logo.webp';
 
 export default function CodeEntropyStrip() {
   return (
-    <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-ash lg:mt-16">
+    <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-ash max-lg:justify-center lg:mt-16">
       <span>Powered by</span>
       <a
         href="https://codentropy.io"

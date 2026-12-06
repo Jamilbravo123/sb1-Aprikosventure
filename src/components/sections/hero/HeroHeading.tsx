@@ -81,8 +81,8 @@ export default function HeroHeading() {
         <span className="hero-word inline-block">Scale.</span>
       </h1>
 
-      <div className="hero-fade mt-8 flex items-center gap-4" aria-hidden="true">
-        <span className="h-px w-10 bg-gold/70" />
+      <div className="hero-fade mt-8 flex items-center gap-4 max-lg:justify-center" aria-hidden="true">
+        <span className="hidden h-px w-10 bg-gold/70 lg:block" />
         <p className="font-display text-[22px] italic leading-none text-mist sm:text-[24px]">
           We{' '}
           <span className="lowercase text-gold-light">{displayText}</span>

@@ -50,26 +50,26 @@ export default function Thesis() {
         <SectionHeader label="Why Aprikos Venture" />
 
         <div className="mt-10 grid gap-y-14 lg:mt-12 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:col-span-7">
+          <div className="max-lg:text-center lg:col-span-7">
             <p
-              className="font-display text-paper"
+              className="font-display text-paper max-lg:text-balance"
               style={{ fontSize: 'clamp(1.6rem, 1.05rem + 2vw, 2.6rem)', lineHeight: 1.2, letterSpacing: '-0.01em' }}
             >
               We focus on building companies where technology, capital, and emerging markets intersect.
             </p>
-            <p className="mt-8 max-w-[54ch] text-[17px] leading-[1.7] text-mist">
+            <p className="mt-8 max-w-[54ch] text-[17px] leading-[1.7] text-mist max-lg:mx-auto max-lg:text-balance">
               From AI and digital health to blockchain infrastructure and new digital economies. Our cross-border model
               connects Nordic precision with South Asian scale.
             </p>
           </div>
 
-          <dl className="lg:col-span-4 lg:col-start-9">
+          <dl className="max-lg:grid max-lg:grid-cols-3 max-lg:border-y max-lg:border-hairline max-lg:py-8 lg:col-span-4 lg:col-start-9">
             {stats.map((s) => (
               <div
                 key={s.label}
-                className="flex items-baseline justify-between gap-6 border-b border-hairline py-6 first:border-t lg:first:border-t-0 lg:first:pt-0"
+                className="flex border-hairline max-lg:flex-col max-lg:items-center max-lg:gap-3 max-lg:border-l max-lg:first:border-l-0 lg:items-baseline lg:justify-between lg:gap-6 lg:border-b lg:py-6 lg:first:pt-0"
               >
-                <dt className="order-2 text-[14px] text-mist">{s.label}</dt>
+                <dt className="order-2 text-[14px] text-mist max-lg:text-center max-sm:text-[13px]">{s.label}</dt>
                 <dd
                   className="stat-num order-1 font-display text-[56px] font-medium leading-none lining-nums tabular-nums text-gold-light sm:text-[68px]"
                   data-value={s.value}
@@ -83,7 +83,7 @@ export default function Thesis() {
         </div>
 
         <div className="mt-16 grid gap-y-8 lg:mt-24 lg:grid-cols-12 lg:gap-x-10">
-          <p className="text-[14px] text-ash lg:col-span-3">Partners</p>
+          <p className="text-[14px] text-ash max-lg:text-center lg:col-span-3">Partners</p>
           <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-3 lg:col-span-9">
             {partners.map((p) => {
               const body = (
@@ -105,11 +105,11 @@ export default function Thesis() {
               return (
                 <li key={p.name}>
                   {p.url ? (
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-start gap-3">
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-start gap-3 max-lg:items-center max-lg:text-center">
                       {body}
                     </a>
                   ) : (
-                    <div className="group flex flex-col items-start gap-3">{body}</div>
+                    <div className="group flex flex-col items-start gap-3 max-lg:items-center max-lg:text-center">{body}</div>
                   )}
                 </li>
               );

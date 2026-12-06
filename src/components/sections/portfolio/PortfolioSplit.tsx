@@ -54,7 +54,7 @@ function VentureCard({ venture }: { venture: Venture }) {
   return (
     <div
       {...interactive}
-      className={`venture-card group relative flex flex-col border-b border-l lg:min-h-[292px] border-hairline p-6 transition-colors duration-300 sm:p-7 xl:p-8 ${
+      className={`venture-card group relative flex flex-col border-b border-l lg:min-h-[292px] border-hairline p-6 transition-colors duration-300 max-lg:items-center max-lg:text-center sm:p-7 xl:p-8 ${
         websiteLink ? 'cursor-pointer hover:bg-white/[0.035]' : ''
       }`}
     >
@@ -87,24 +87,24 @@ function VentureCard({ venture }: { venture: Venture }) {
 
       {/* Name and tagline */}
       <div className="mt-8">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-lg:relative max-lg:mx-auto max-lg:w-fit">
           <span className="text-[18px] font-semibold text-paper transition-colors group-hover:text-gold-light">
             {venture.name}
           </span>
           {websiteLink && (
             <ArrowUpRight
               aria-hidden="true"
-              className="h-4 w-4 text-ash transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-light"
+              className="h-4 w-4 text-ash transition-all max-lg:absolute max-lg:left-full max-lg:ml-2 duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-light"
             />
           )}
         </div>
-        <p className="mt-2 max-w-[34ch] text-[14.5px] leading-[1.55] text-mist">{venture.tagline}</p>
+        <p className="mt-2 max-w-[34ch] text-[14.5px] leading-[1.55] text-mist max-lg:text-balance">{venture.tagline}</p>
       </div>
 
       {/* Status and markets on one line, then proof point and JV partner. The block has a fixed
           minimum height and sits at the bottom, so status lines up across a row. */}
-      <div className="mt-auto flex flex-col items-start gap-2.5 pt-8 lg:min-h-[128px]">
-        <div className="flex w-full items-center justify-between gap-4">
+      <div className="mt-auto flex flex-col items-start gap-2.5 pt-8 max-lg:items-center lg:min-h-[128px]">
+        <div className="flex w-full items-center justify-between gap-4 max-lg:justify-center">
           <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-paper">
             <span
               aria-hidden="true"
@@ -156,7 +156,7 @@ function companyCount(n: number) {
 
 function CategoryHeading({ config, count }: { config: CategoryConfig; count: number }) {
   return (
-    <div className="flex flex-1 items-baseline justify-between gap-6">
+    <div className="flex flex-1 items-baseline justify-between gap-6 max-lg:flex-col max-lg:items-center max-lg:gap-2.5">
       <h3 className="font-display text-[26px] font-semibold leading-none text-paper sm:text-[28px]">{config.title}</h3>
       {count > 1 && <span className="text-[13px] tabular-nums text-ash">{companyCount(count)}</span>}
     </div>
@@ -235,14 +235,18 @@ function MobileCategory({ config, ventures, index }: { config: CategoryConfig; v
         onClick={toggle}
         aria-expanded={open}
         aria-controls={panelId}
-        className="flex w-full items-center gap-5 py-6 text-left"
+        className="relative flex w-full items-center px-8 py-6 text-center"
       >
         <CategoryHeading config={config} count={ventures.length} />
-        <ChevronDown className={`h-5 w-5 flex-shrink-0 text-gold transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`absolute right-0 top-1/2 -mt-2.5 h-5 w-5 text-gold transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
       </button>
       <div id={panelId} ref={contentRef} className="overflow-hidden" style={index === 0 ? undefined : { height: 0, opacity: 0 }}>
         {/* No bottom rule here: the next category's top rule closes the grid */}
-        <CardGrid ventures={ventures} columns="grid-cols-1 sm:grid-cols-2" closed={false} />
+        <CardGrid
+          ventures={ventures}
+          columns="grid-cols-1 sm:grid-cols-2 sm:[&>:last-child:nth-child(odd)]:col-span-2"
+          closed={false}
+        />
       </div>
     </div>
   );

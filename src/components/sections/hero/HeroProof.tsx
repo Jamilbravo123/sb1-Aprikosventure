@@ -14,7 +14,7 @@ export default function HeroProof() {
         {PROOF_POINTS.map((point, i) => (
           <li
             key={point.claim}
-            className={`py-5 sm:py-6 lg:py-7 ${i % 2 === 1 ? 'pl-5 sm:pl-8' : 'pr-5 sm:pr-8'} ${
+            className={`px-1.5 py-5 max-lg:text-center sm:px-8 sm:py-6 lg:py-7 ${
               i % 2 === 1 ? 'border-l border-hairline' : ''
             } ${i < 2 ? 'border-b border-hairline lg:border-b-0' : ''} ${
               i > 0 ? 'lg:border-l lg:border-hairline lg:pl-8' : 'lg:pl-0'
