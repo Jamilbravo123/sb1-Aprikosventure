@@ -28,7 +28,7 @@ kontaktundertekster). US-staving («license»). Undertekst-farge byttet fra blå
 **«How we work»:** de skrå eventbildene er fjernet (lav kvalitet, «scrapbook»).
 
 **Åpne punkter (brukerens valg):**
-- Markedsfortelling: «Two Markets» (Thesis) vs. «Oslo | Berlin | Lahore» vs. «6 markets» — Jamil avklarer.
+- Markedsfortelling: «Two Markets»-tittelen er fjernet (2026-12-06); «Oslo | Berlin | Lahore» vs. «6 markets» står fortsatt åpent.
 - Teamtitler er ujevne; BMCP vises som tekst (ingen logo).
 
 Relatert: [[project-portefolje-oktober-2026]], [[copy-hero-tagline]], [[reference-team-portretter]]
@@ -40,7 +40,7 @@ Relatert: [[project-portefolje-oktober-2026]], [[copy-hero-tagline]], [[referenc
   (den offentlige anon-nøkkelen ligger i prod-bundlen; skriv den ikke til fil).
 - Venture-merket på en nyhet utledes av tittelen (`ventureFromTitle` i `News.tsx`): «Aprikos Venture» → Aprikos Venture (siste fallback).
 - Jamil 2026-12-06: TomErik-nyheten skal **bare** si pilot hos utvalgte kunder — ikke Fjord, eierandel eller beløp.
-- Jamil 2026-12-06: **ikke skriv «investor day»** om Nayapaisa-relaterte presentasjoner — kall det presentasjon for partnere. Nayapaisa skal likevel nevnes i tittelen (Jamil: «for generell» uten).
+- Jamil 2026-12-06: **ikke skriv «investor day»** om Nayapaisa-relaterte presentasjoner — kall det presentasjon for partnere. Nayapaisa skal likevel nevnes i tittelen (Jamil: «for generell» uten). Endelig tittel: «Jamil Rehman Presents Nayapaisa to Partners at NBX» (ikke «potential» i tittelen; står i teksten).
   Nayapaisa skal ikke markedsføres mot investorer før NOC. Bilder med lesbare Nayapaisa/Pakistan-lysbilder får bakgrunnen gjort uskarp.
 - ✅ Publisert 2026-12-06: Sara CEO, TomErik-pilot, Nayapaisa-partnerpresentasjon 19.11 (med bilde), NBX-JV + NOC 09.11
   (NewsWeb 685987). Insert gikk via Supabase CLI (`supabase db query --linked`, prosjektet er linket) — MCP-OAuth trengtes ikke.

@@ -27,6 +27,6 @@ markets» er et etablert, positivt ladet begrep som dekker PK/MENA-posisjonering
 - H1: **«Nordic Standards. *Frontier* Scale.»** (kursivt kobberord: Frontier). Erstattet «Turning Ideas Into Impactful Ventures».
 - Undertittel: «A cross-border venture builder co-founding regulated companies in digital assets, health and proptech.»
 - Skrivemaskinen beholdt (Jamil: «ga litt liv til siden»), nye ord: **WE → CO-FOUND · LICENSE · OPERATE · SCALE** (veien til et regulert selskap i drift).
-- Thesis-overskrift: «Two Markets, One Operating Model» (lik på desktop og mobil).
+- Thesis-overskrift: fjernet 2026-12-06 (Jamil: «tallene under sier det selv»). Seksjonen har bare etiketten «Why Aprikos Venture» (som h2).
 - **Why «Standards», ikke «Rigour»:** «Nordic rigour» er en slitt konsulentfrase, britisk stavet og abstrakt. «Standards» peker konkret på regulering/compliance. Jamil fikk valget; bytt bare om han ber om det.
 

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger } from '../../../lib/gsap';
+import { gsap } from '../../../lib/gsap';
 import brochureImg from '../../../assets/images/hero/brochure-picture.webp';
 
 const partners: { name: string; note: string; logo?: string; url?: string }[] = [
@@ -70,11 +70,8 @@ export default function Thesis() {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-[#0c0c0c] via-transparent to-[#0c0c0c]" />
       <div className="max-w-[1100px] mx-auto px-6 text-center relative z-10">
-        <p className="thesis-animate text-gold text-[11px] tracking-[4px] uppercase mb-3.5">
+        <h2 className="thesis-animate text-gold text-[11px] font-normal tracking-[4px] uppercase mb-6">
           Why Aprikos Venture
-        </p>
-        <h2 className="thesis-animate font-display text-3xl sm:text-4xl font-bold mb-5 text-white">
-          Two Markets, One Operating Model
         </h2>
         <p className="thesis-animate text-[#999] text-base leading-[1.8] max-w-[600px] mx-auto mb-10">
           We focus on building companies where technology, capital, and emerging markets
