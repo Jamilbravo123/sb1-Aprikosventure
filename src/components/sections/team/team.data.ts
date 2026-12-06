@@ -1,16 +1,16 @@
 import type { TeamMember } from './types';
-import jamilPortrait from '../../../assets/images/hero/jamil-portrett2.jpeg';
-import saraPortrait from '../../../assets/images/hero/sara-portrett2.webp';
-import farooqPortrait from '../../../assets/images/hero/Farooq1.jpg';
-import vishalPortrait from '../../../assets/images/hero/Vishal1.jpg';
-import joniPortrait from '../../../assets/images/hero/Joni1.jpg';
-import robertPortrait from '../../../assets/images/hero/robert.jpeg';
+// Portraits share one backdrop and framing (face size/position) — see memory/reference_team_portretter.md
+import jamilPortrait from '../../../assets/images/team/jamil.jpg';
+import saraPortrait from '../../../assets/images/team/sara.jpg';
+import robertPortrait from '../../../assets/images/team/robert.jpg';
+import farooqPortrait from '../../../assets/images/team/farooq.jpg';
+import vishalPortrait from '../../../assets/images/team/vishal.jpg';
 
 export const teamMembers: TeamMember[] = [
   {
     name: 'Jamil Rehman',
     role: 'Founder & Chairman',
-    image: joniPortrait,
+    image: jamilPortrait,
     bio: 'Serial entrepreneur with 15+ years of experience in technology and venture building.',
     shortBio: 'Entrepreneur focused on AI, digital assets and cross-border ventures.',
     social: {

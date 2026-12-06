@@ -84,3 +84,4 @@ Hero → Portfolio (horizontal rows with accordion on mobile) → Venture Model 
 - npm (not pnpm)
 - User often gets ChatGPT feedback — evaluate critically, only implement what adds value
 - [Investormiddag /middag](project_middag.md) — personlige lenker, RLS/RPC, e-postvarsel; kjør SQL direkte, ikke `db push`
+- [Teamportretter](reference_team_portretter.md) — felles bakgrunn/utsnitt; nye portretter kjøres gjennom `scripts/team-portrait.swift`
