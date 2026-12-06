@@ -1,11 +1,16 @@
-import PortfolioHeader from './PortfolioHeader';
+import SectionHeader from '../../common/SectionHeader';
 import PortfolioSplit from './PortfolioSplit';
 
 export default function Portfolio() {
   return (
-    <section id="ventures" className="py-16 sm:py-24 bg-[#0c0c0c]">
-      <div className="max-w-[1280px] mx-auto px-6">
-        <PortfolioHeader />
+    <section id="ventures" className="section bg-dark-primary">
+      <div className="shell">
+        <SectionHeader
+          label="Our Ecosystem"
+          title="Ventures We Build"
+          lede="Nine companies across four regulated verticals, each co-founded and operated alongside its founders."
+          className="mb-14 lg:mb-20"
+        />
         <PortfolioSplit />
       </div>
     </section>

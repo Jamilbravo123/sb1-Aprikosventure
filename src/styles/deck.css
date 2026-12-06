@@ -315,3 +315,68 @@ select.deck-field option {
 .styret-scroll::-webkit-scrollbar { width: 6px; }
 .styret-scroll::-webkit-scrollbar-thumb { background: rgba(243, 236, 225, 0.3); border-radius: 3px; }
 .styret-scroll::-webkit-scrollbar-track { background: rgba(243, 236, 225, 0.06); }
+
+/* ─── /register: same surface, type and buttons as the public site ─── */
+.register-page {
+  --deck-bg-2: #0c0c0c;
+  --deck-ink-dim: #B8B3AB;
+  --deck-ink-faint: #8E8981;
+  --deck-ink-faintest: #6f6a63;
+}
+.register-page .deck-kicker {
+  font-family: var(--deck-f-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--deck-gold);
+}
+.register-page .deck-lede {
+  font-weight: 400;
+}
+.register-page .deck-btn-primary,
+.register-page .deck-btn-ghost {
+  border-radius: 9999px;
+  padding: 14px 30px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.register-page .deck-btn-primary {
+  color: #14100b;
+}
+.register-page .deck-btn-primary:not(:disabled):hover {
+  box-shadow: 0 10px 30px -10px rgba(201, 147, 94, 0.6);
+}
+.register-page .deck-btn-ghost {
+  color: var(--deck-ink);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.register-page .deck-btn-ghost:hover {
+  border-color: rgba(201, 147, 94, 0.6);
+  color: var(--deck-gold-light);
+}
+.register-page .deck-chip,
+.register-page .deck-field {
+  border-radius: 6px;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.register-page .deck-field {
+  background: rgba(255, 255, 255, 0.035);
+  font-weight: 400;
+}
+.register-page .deck-chip:hover,
+.register-page .deck-field:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+.register-page .deck-chip[data-selected='true'],
+.register-page .deck-field:focus {
+  border-color: var(--deck-gold);
+}
+.register-page .deck-chip-sub {
+  font-weight: 400;
+}
+.register-page .deck-facts {
+  font-family: var(--deck-f-body);
+}

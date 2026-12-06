@@ -23,7 +23,7 @@ export default function MagicLinkSent({ email, onResend }: MagicLinkSentProps) {
   };
 
   return (
-    <div className="deck-page">
+    <div className="deck-page register-page">
       <div
         className="min-h-screen flex flex-col items-center justify-center text-center"
         style={{ background: 'var(--deck-bg-2)', padding: 'clamp(32px, 5vw, 64px)' }}

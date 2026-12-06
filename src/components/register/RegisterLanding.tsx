@@ -1,11 +1,20 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import HeroBackground from '../sections/hero/HeroBackground';
+import InvestorCta from '../layout/InvestorCta';
 import { useAuth } from '../../contexts/AuthContext';
 import logo from '../../assets/images/aprikos-venture-logo.svg';
 import { DECK_ACCESS_OPEN } from '../../constants/deck';
 
+const STATS = [
+  { n: '9', l: 'Ventures' },
+  { n: '3', l: 'Countries' },
+  { n: '4', l: 'Verticals' },
+  { n: '5+', l: 'Years Building' },
+];
+
 export default function RegisterLanding() {
-  const navigate = useNavigate();
   const { signIn } = useAuth();
   const [showSignIn, setShowSignIn] = useState(false);
   const [signInEmail, setSignInEmail] = useState('');
@@ -28,138 +37,116 @@ export default function RegisterLanding() {
   };
 
   return (
-    <div className="deck-page">
-      <div
-        className="deck-mesh-bg min-h-screen flex flex-col items-center justify-center text-center"
-        style={{ padding: 'clamp(32px, 5vw, 64px)' }}
-      >
-        {/* Logo */}
-        <div className="mb-8 sm:mb-14">
-          <img
-            src={logo}
-            alt="Aprikos Venture"
-            style={{ height: 'clamp(80px, 15vw, 140px)', filter: 'brightness(0) invert(1)' }}
-          />
-        </div>
+    <div className="relative min-h-[100svh] overflow-hidden bg-dark-primary font-body text-paper">
+      <HeroBackground />
 
-        {/* Eyebrow */}
-        <div className="deck-eyebrow mb-4 sm:mb-6">Investor Pre-Registration</div>
+      <div className="relative z-10 flex min-h-[100svh] flex-col">
+        <header className="shell flex h-20 items-center justify-between sm:h-24">
+          <Link to="/" aria-label="Aprikos Venture home" className="transition-opacity hover:opacity-90">
+            <img src={logo} alt="Aprikos Venture" className="h-20 w-auto brightness-0 invert sm:h-24" />
+          </Link>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-[14px] font-medium text-mist transition-colors hover:text-paper"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to site
+          </Link>
+        </header>
 
-        {/* Headline */}
-        <h1
-          className="deck-display mb-5 sm:mb-8"
-          style={{ fontSize: 'clamp(28px, 6vw, 72px)', maxWidth: '800px' }}
-        >
-          Early access to a{' '}
-          <em className="deck-italic-gold">cross-border</em> venture platform
-        </h1>
+        <main className="shell flex flex-1 items-center py-12 lg:py-16">
+          <div className="grid w-full gap-y-14 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+            <div className="lg:col-span-7">
+              <p className="eyebrow">Investor Pre-Registration</p>
 
-        {/* Lede */}
-        <p className="deck-lede mb-6 sm:mb-10" style={{ maxWidth: '580px', fontSize: 'clamp(15px, 2.5vw, 19px)' }}>
-          A Norway-based venture builder developing technology-driven companies
-          across digital assets, healthcare, and AI.{' '}
-          {DECK_ACCESS_OPEN
-            ? 'Pre-register for access to our investor deck and updates.'
-            : 'Register your interest and we will reach out personally with our investor materials.'}
-        </p>
-
-        {/* Stats row */}
-        <div
-          className="flex flex-wrap justify-center gap-6 sm:gap-16 mb-8 sm:mb-12 pb-6 sm:pb-8 w-full"
-          style={{ borderBottom: '1px solid var(--deck-rule)', maxWidth: '700px' }}
-        >
-          {[
-            { n: '9', l: 'Ventures' },
-            { n: '3', l: 'Countries' },
-            { n: '4', l: 'Verticals' },
-            { n: '5+', l: 'Years Building' },
-          ].map((s) => (
-            <div key={s.l}>
-              <div
-                className="deck-display"
-                style={{ fontSize: 'clamp(24px, 4vw, 36px)', color: 'var(--deck-gold)' }}
+              <h1
+                className="mt-7 font-display font-semibold text-paper"
+                style={{ fontSize: 'clamp(2.5rem, 1rem + 4.6vw, 4.75rem)', lineHeight: 1.02, letterSpacing: '-0.02em' }}
               >
-                {s.n}
+                Early access to a <em className="whitespace-nowrap text-gold">cross-border</em> venture platform
+              </h1>
+
+              <p className="mt-7 max-w-[50ch] text-[18px] leading-[1.65] text-mist">
+                A Norway-based venture builder developing technology-driven companies
+                across digital assets, healthcare, and AI.{' '}
+                {DECK_ACCESS_OPEN
+                  ? 'Pre-register for access to our investor deck and updates.'
+                  : 'Register your interest and we will reach out personally with our investor materials.'}
+              </p>
+
+              <div className="mt-10">
+                <InvestorCta
+                  to="/register/wizard"
+                  label="Pre-Register Now"
+                  className="cta-investor--xl cta-investor--solid"
+                />
               </div>
-              <div className="deck-kicker mt-2">{s.l}</div>
-            </div>
-          ))}
-        </div>
 
-        {/* CTA */}
-        <button
-          className="deck-btn-primary"
-          onClick={() => navigate('/register/wizard')}
-          style={{ padding: '18px 56px', fontSize: '14px' }}
-        >
-          Pre-Register Now <span className="text-lg">→</span>
-        </button>
-
-        {/* Sign in link — skjult mens decken er stengt */}
-        {DECK_ACCESS_OPEN && (
-        <div className="mt-5">
-          {!showSignIn ? (
-            <button
-              className="text-sm"
-              style={{
-                color: 'var(--deck-ink-faint)',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-              }}
-              onClick={() => setShowSignIn(true)}
-            >
-              Already registered?{' '}
-              <span
-                style={{
-                  color: 'var(--deck-gold)',
-                  textDecoration: 'underline',
-                }}
-              >
-                Sign in with magic link
-              </span>
-            </button>
-          ) : signInSent ? (
-            <p className="text-sm" style={{ color: 'var(--deck-gold-light)' }}>
-              ✉ Check your inbox at{' '}
-              <strong>{signInEmail}</strong>
-            </p>
-          ) : (
-            <form onSubmit={handleSignIn} className="flex flex-col items-center gap-3 mt-2">
-              <input
-                type="email"
-                className="deck-field"
-                style={{ maxWidth: '360px', textAlign: 'center' }}
-                placeholder="Your email address"
-                value={signInEmail}
-                onChange={(e) => setSignInEmail(e.target.value)}
-                required
-              />
-              <button className="deck-btn-primary" style={{ padding: '16px 48px' }} disabled={sending}>
-                {sending ? 'Sending...' : 'Send Link'}
-              </button>
-              {signInError && (
-                <span className="text-sm" style={{ color: '#c94a4a' }}>{signInError}</span>
+              {/* Sign in link — skjult mens decken er stengt */}
+              {DECK_ACCESS_OPEN && (
+                <div className="mt-6 text-[14px]">
+                  {!showSignIn ? (
+                    <button className="text-ash transition-colors hover:text-paper" onClick={() => setShowSignIn(true)}>
+                      Already registered?{' '}
+                      <span className="text-gold underline underline-offset-2">Sign in with magic link</span>
+                    </button>
+                  ) : signInSent ? (
+                    <p role="status" className="text-gold-light">
+                      Check your inbox at <strong>{signInEmail}</strong>
+                    </p>
+                  ) : (
+                    <form onSubmit={handleSignIn} className="flex max-w-[460px] flex-col gap-3 sm:flex-row">
+                      <label htmlFor="sign-in-email" className="sr-only">
+                        Your email address
+                      </label>
+                      <input
+                        id="sign-in-email"
+                        type="email"
+                        autoComplete="email"
+                        className="block w-full rounded-md border border-white/[0.12] bg-white/[0.035] px-4 py-3 text-[16px] text-paper transition-colors placeholder:text-ash hover:border-white/25 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
+                        placeholder="Your email address"
+                        value={signInEmail}
+                        onChange={(e) => setSignInEmail(e.target.value)}
+                        required
+                      />
+                      <button className="btn-primary disabled:opacity-50" disabled={sending}>
+                        {sending ? 'Sending...' : 'Send Link'}
+                      </button>
+                    </form>
+                  )}
+                  {signInError && (
+                    <p role="alert" className="mt-3 text-[14px] text-red-300">
+                      {signInError}
+                    </p>
+                  )}
+                </div>
               )}
-            </form>
-          )}
-        </div>
-        )}
+            </div>
 
-        {/* Disclaimer */}
-        <p
-          className="mt-8 sm:mt-12"
-          style={{
-            fontSize: '12px',
-            lineHeight: 1.7,
-            color: 'var(--deck-ink-faint)',
-            maxWidth: '560px',
-          }}
-        >
-          This opportunity is directed at professional and qualified investors only.
-          Minimum commitment €100,000. This is not a public offering and does not
-          constitute investment advice or a solicitation to invest.
-        </p>
+            <dl className="grid grid-cols-2 gap-x-8 lg:col-span-4 lg:col-start-9 lg:block">
+              {STATS.map((s) => (
+                <div
+                  key={s.l}
+                  className="flex flex-col gap-2 border-t border-hairline py-5 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6 lg:border-b lg:border-t-0 lg:py-5 lg:first:pt-0"
+                >
+                  <dt className="order-2 text-[14px] text-mist">{s.l}</dt>
+                  <dd className="order-1 font-display text-[44px] font-medium leading-none lining-nums tabular-nums text-gold-light lg:text-[56px]">
+                    {s.n}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </main>
+
+        <footer className="shell">
+          <div className="border-t border-hairline" />
+          <p className="max-w-[90ch] py-6 text-[12.5px] leading-[1.7] text-ash">
+            This opportunity is directed at professional and qualified investors only.
+            Minimum commitment €100,000. This is not a public offering and does not
+            constitute investment advice or a solicitation to invest.
+          </p>
+        </footer>
       </div>
     </div>
   );

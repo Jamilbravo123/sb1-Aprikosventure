@@ -12,6 +12,11 @@ export default {
           light: '#E8C896',
           dark: '#A67A45',
         },
+        // Text tiers on the dark base — all pass WCAG AA at body size
+        paper: '#F4F1EC',
+        mist: '#B8B3AB',
+        ash: '#8E8981',
+        hairline: 'rgba(255, 255, 255, 0.09)',
       },
       fontFamily: {
         display: ['"Playfair Display"', 'serif'],

@@ -52,10 +52,11 @@
 - Accent: #C9935E (copper), light: #E8C896 (champagne), dark: #A67A45
 - Font classes: `font-display` (Playfair), `font-body` (Inter)
 - Tailwind custom colors: `dark-primary`, `dark-secondary`, `dark-elevated`, `gold`, `gold-light`, `gold-dark`
+- Designløft 2026-12-06: tekstfarger `paper`/`mist`/`ash` + `hairline`; felles klasser i `src/index.css` (`.shell`, `.section`, `.eyebrow`, `.display-title`, `.btn-primary`, `.btn-ghost`); alle seksjoner bruker `common/SectionHeader`. Investor-knappen er `layout/InvestorCta` (`.cta-investor`) — eneste knapp med egen animasjon. Frostet glass kun på sticky nav og bevisbåndet i hero. `/register` følger samme system via `.register-page` i `deck.css` (deck-viser og styreportal urørt)
 
 ## HomePage Section Order
 (Portfolio har nå 4 vertikaler — se project_portefolje_oktober_2026.md)
-Hero → Portfolio (horizontal rows with accordion on mobile) → Venture Model (BUILD/INVEST/SCALE timeline) → Thesis (Why Aprikos + stats) → Team → News (editorial feed) → Contact
+Hero → Portfolio (horizontal rows with accordion on mobile) → Venture Model (BUILD/INVEST/SCALE timeline) → Thesis (Why Aprikos + stats) → Team → InvestorBand (samme tekst som /register) → News (editorial feed) → Contact
 
 ## Portfolio Structure (3 verticals)
 - Digital Assets: Venturetoken, ShippingX, Nayapaisa

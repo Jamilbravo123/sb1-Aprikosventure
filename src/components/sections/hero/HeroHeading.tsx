@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap } from '../../../lib/gsap';
+import { gsap, reduceMotion } from '../../../lib/gsap';
 
 const ROTATION_WORDS = ['CO-FOUND', 'LICENSE', 'OPERATE', 'SCALE'];
 const TYPE_SPEED = 80;   // ms per character
@@ -16,28 +16,30 @@ export default function HeroHeading() {
   const [cursorVisible, setCursorVisible] = useState(true);
 
   useGSAP(() => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || reduceMotion) return;
 
     const words = containerRef.current.querySelectorAll('.hero-word');
     gsap.from(words, {
-      y: 30,
+      y: 34,
       opacity: 0,
-      duration: 0.8,
-      stagger: 0.06,
+      duration: 0.9,
+      stagger: 0.07,
       ease: 'power3.out',
     });
   }, { scope: containerRef });
 
   // Blinking cursor
   useEffect(() => {
+    if (reduceMotion) return;
     const blink = setInterval(() => {
       setCursorVisible((v) => !v);
     }, 530);
     return () => clearInterval(blink);
   }, []);
 
-  // Typewriter effect
+  // Typewriter effect — holds on the first word when reduced motion is requested
   useEffect(() => {
+    if (reduceMotion) return;
     const currentWord = ROTATION_WORDS[wordIndex];
 
     if (!isDeleting && displayText === currentWord) {
@@ -66,8 +68,12 @@ export default function HeroHeading() {
   }, [displayText, isDeleting, wordIndex]);
 
   return (
-    <div ref={containerRef} className="text-center">
-      <h1 className="font-display text-[clamp(3rem,7vw,4.5rem)] font-bold leading-[1.1] tracking-tight text-white">
+    <div ref={containerRef}>
+      {/* Roman and italic share one weight (600) so the two lines carry the same colour */}
+      <h1
+        className="font-display font-semibold text-paper"
+        style={{ fontSize: 'clamp(2.75rem, 1rem + 5.4vw, 5.75rem)', lineHeight: 0.98, letterSpacing: '-0.022em' }}
+      >
         <span className="hero-word inline-block">Nordic</span>{' '}
         <span className="hero-word inline-block">Standards.</span>{' '}
         <br />
@@ -75,19 +81,16 @@ export default function HeroHeading() {
         <span className="hero-word inline-block">Scale.</span>
       </h1>
 
-      <div className="flex items-center justify-center gap-3 mt-8" aria-hidden="true">
-        <span className="text-[#808080] text-xs tracking-[3px] uppercase">WE</span>
-        <div className="bg-gold/[0.06] border border-gold/[0.12] rounded-lg px-5 py-2 min-w-[140px]">
-          <span className="text-gold-light text-sm font-semibold tracking-wider">
-            {displayText}
-          </span>
+      <div className="hero-fade mt-8 flex items-center gap-4" aria-hidden="true">
+        <span className="h-px w-10 bg-gold/70" />
+        <p className="font-display text-[22px] italic leading-none text-mist sm:text-[24px]">
+          We{' '}
+          <span className="lowercase text-gold-light">{displayText}</span>
           <span
-            className="text-gold-light text-sm font-light ml-[1px] transition-opacity duration-100"
+            className="ml-[2px] inline-block h-[0.95em] w-[1.5px] translate-y-[0.12em] bg-gold-light transition-opacity duration-100"
             style={{ opacity: cursorVisible ? 1 : 0 }}
-          >
-            |
-          </span>
-        </div>
+          />
+        </p>
       </div>
     </div>
   );

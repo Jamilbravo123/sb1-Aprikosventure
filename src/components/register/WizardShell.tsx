@@ -33,7 +33,7 @@ export default function WizardShell({
   };
 
   return (
-    <div className="deck-page" onKeyDown={handleKeyDown}>
+    <div className="deck-page register-page" onKeyDown={handleKeyDown}>
       <div
         className="min-h-screen flex flex-col items-center justify-center text-center"
         style={{
@@ -81,8 +81,7 @@ export default function WizardShell({
         <span
           className="mt-4"
           style={{
-            fontFamily: 'var(--deck-f-mono)',
-            fontSize: '10px',
+            fontSize: '12px',
             color: 'var(--deck-ink-faintest)',
             letterSpacing: '0.1em',
           }}

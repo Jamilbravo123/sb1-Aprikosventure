@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger } from '../../../lib/gsap';
+import { gsap, ScrollTrigger, reduceMotion } from '../../../lib/gsap';
 import { portfolioCategories, getVenturesForCategory } from '../../../data/portfolio-categories';
 import type { CategoryConfig } from '../../../data/portfolio-categories';
 import CodeEntropyStrip from './CodeEntropyStrip';
 import type { Venture } from '../../../types/dashboard';
 import { statusLabels } from '../../../types/dashboard';
-import { ExternalLink, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 
 // Logos are shown in one shared light tone and reveal their brand colours on hover.
 // Heights are tuned per logo so wordmarks and square marks carry the same visual weight.
@@ -32,7 +32,7 @@ function statusFor(venture: Venture): { label: string; live: boolean } {
   return { label, live: venture.status === 'live' && !label.toLowerCase().includes('beta') };
 }
 
-function VentureCard({ venture, compact = false }: { venture: Venture; compact?: boolean }) {
+function VentureCard({ venture }: { venture: Venture }) {
   const websiteLink = venture.links?.find((l) => l.type === 'website');
   const status = statusFor(venture);
   const proof = venture.proof || venture.flavor;
@@ -54,12 +54,19 @@ function VentureCard({ venture, compact = false }: { venture: Venture; compact?:
   return (
     <div
       {...interactive}
-      className={`venture-card group flex flex-col flex-shrink-0 py-5 px-6 xl:px-5 rounded-xl transition-colors ${
-        websiteLink ? 'cursor-pointer hover:bg-white/[0.03]' : ''
-      } ${compact ? 'w-full max-w-[340px]' : 'w-full sm:w-[280px] lg:w-[calc((100%-2rem)/3)] xl:w-[calc((100%-3rem)/4)]'}`}
+      className={`venture-card group relative flex flex-col border-b border-l lg:min-h-[292px] border-hairline p-6 transition-colors duration-300 sm:p-7 xl:p-8 ${
+        websiteLink ? 'cursor-pointer hover:bg-white/[0.035]' : ''
+      }`}
     >
+      {websiteLink && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-gold-light to-gold transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
+        />
+      )}
+
       {/* Logo */}
-      <div className="relative h-16 mb-4 flex items-center">
+      <div className="relative flex h-14 items-center">
         {venture.logo && (
           <img
             src={venture.logo}
@@ -70,7 +77,7 @@ function VentureCard({ venture, compact = false }: { venture: Venture; compact?:
         {venture.scriptTagline && (
           <span
             aria-hidden="true"
-            className="font-script pointer-events-none absolute left-14 -bottom-3 text-[20px] leading-none text-gold-light/80 whitespace-nowrap"
+            className="font-script pointer-events-none absolute left-14 -bottom-4 whitespace-nowrap text-[20px] leading-none text-gold-light/80"
             style={{ transform: 'rotate(-6deg)', transformOrigin: 'left center' }}
           >
             {venture.scriptTagline}
@@ -78,37 +85,43 @@ function VentureCard({ venture, compact = false }: { venture: Venture; compact?:
         )}
       </div>
 
-      {/* Markets — text codes, not emoji flags (Windows renders those as letters) */}
-      <span className="mb-1 h-4 text-[10px] font-medium uppercase tracking-[0.16em] text-[#7d7d7d] whitespace-nowrap">
-        {venture.regions}
-      </span>
-
-      {/* Name */}
-      <div className="flex items-center gap-2 mb-1">
-        <span className="text-[16px] font-semibold text-white group-hover:text-gold-light transition-colors">
-          {venture.name}
-        </span>
-        {websiteLink && (
-          <ExternalLink aria-hidden="true" className="w-3 h-3 text-[#444] group-hover:text-gold transition-colors" />
-        )}
+      {/* Name and tagline */}
+      <div className="mt-8">
+        <div className="flex items-center gap-2">
+          <span className="text-[18px] font-semibold text-paper transition-colors group-hover:text-gold-light">
+            {venture.name}
+          </span>
+          {websiteLink && (
+            <ArrowUpRight
+              aria-hidden="true"
+              className="h-4 w-4 text-ash transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-light"
+            />
+          )}
+        </div>
+        <p className="mt-2 max-w-[34ch] text-[14.5px] leading-[1.55] text-mist">{venture.tagline}</p>
       </div>
 
-      {/* Tagline */}
-      <p className="text-[13px] text-[#a3a3a3] leading-relaxed">{venture.tagline}</p>
-
-      {/* Status, proof point and JV partner — one bottom block with a fixed minimum height,
-          so the status chips line up across a row */}
-      <div className="mt-auto pt-5 lg:min-h-[122px] flex flex-col items-start gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[#cfcfcf]">
-          <span
-            aria-hidden="true"
-            className={`h-1.5 w-1.5 rounded-full ${
-              status.live ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.55)]' : 'bg-gold'
-            }`}
-          />
-          {status.label}
-        </span>
-        {proof && <span className="text-[12px] leading-snug text-gold-light/80">{proof}</span>}
+      {/* Status and markets on one line, then proof point and JV partner. The block has a fixed
+          minimum height and sits at the bottom, so status lines up across a row. */}
+      <div className="mt-auto flex flex-col items-start gap-2.5 pt-8 lg:min-h-[128px]">
+        <div className="flex w-full items-center justify-between gap-4">
+          <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-paper">
+            <span
+              aria-hidden="true"
+              className={`h-1.5 w-1.5 rounded-full ${
+                status.live ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]' : 'bg-gold'
+              }`}
+            />
+            {status.label}
+          </span>
+          {/* Markets — text codes, not emoji flags (Windows renders those as letters) */}
+          {venture.regions && (
+            <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-ash">
+              {venture.regions}
+            </span>
+          )}
+        </div>
+        {proof && <span className="text-[13.5px] leading-snug text-gold-light">{proof}</span>}
 
         {/* JV partner — deliberately discreet */}
         {venture.jvPartner && (
@@ -118,19 +131,18 @@ function VentureCard({ venture, compact = false }: { venture: Venture; compact?:
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
             onKeyDown={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 text-[10px] text-[#666] hover:text-gold-light transition-colors group/jv"
+            className="group/jv inline-flex items-center gap-2 text-[12px] text-ash transition-colors hover:text-gold-light"
           >
-            <span className="uppercase tracking-[0.08em] text-[#5e5e5e]">JV with</span>
+            <span>JV with</span>
             {venture.jvPartner.logo ? (
               <img
                 src={venture.jvPartner.logo}
                 alt={venture.jvPartner.name}
-                className="h-2.5 w-auto object-contain opacity-50 group-hover/jv:opacity-90 transition-opacity"
+                className="h-3 w-auto object-contain opacity-60 transition-opacity group-hover/jv:opacity-100"
               />
             ) : (
-              <span className="font-semibold text-gold/60 group-hover/jv:text-gold-light">{venture.jvPartner.name}</span>
+              <span className="font-semibold text-gold/80 group-hover/jv:text-gold-light">{venture.jvPartner.name}</span>
             )}
-            <ExternalLink aria-hidden="true" className="w-2 h-2 text-[#3a3a3a] group-hover/jv:text-gold transition-colors" />
           </a>
         )}
       </div>
@@ -138,49 +150,62 @@ function VentureCard({ venture, compact = false }: { venture: Venture; compact?:
   );
 }
 
-function CategoryLabel({ config }: { config: CategoryConfig }) {
+function companyCount(n: number) {
+  return `${n} ${n === 1 ? 'company' : 'companies'}`;
+}
+
+function CategoryHeading({ config, count }: { config: CategoryConfig; count: number }) {
   return (
-    <div className="flex items-center gap-3">
-      <span className="text-lg text-gold" aria-hidden="true">{config.icon}</span>
-      <h3 className="font-display text-xl font-bold text-white">{config.title}</h3>
+    <div className="flex flex-1 items-baseline justify-between gap-6">
+      <h3 className="font-display text-[26px] font-semibold leading-none text-paper sm:text-[28px]">{config.title}</h3>
+      {count > 1 && <span className="text-[13px] tabular-nums text-ash">{companyCount(count)}</span>}
     </div>
   );
 }
 
-// Desktop: label column + copper rule + cards. `compact` = half-width block (paired with another category).
-function DesktopCategory({ config, ventures, compact = false }: { config: CategoryConfig; ventures: Venture[]; compact?: boolean }) {
+// Ledger grid: hairlines between cells, none on the outer left edge or under the last row.
+function CardGrid({ ventures, columns, closed = true }: { ventures: Venture[]; columns: string; closed?: boolean }) {
+  return (
+    <div className={`flex-1 overflow-hidden border-t border-hairline ${closed ? 'border-b' : ''}`}>
+      <div className={`-mb-px -ml-px grid h-[calc(100%+1px)] ${columns}`}>
+        {ventures.map((v) => (
+          <VentureCard key={v.id} venture={v} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const desktopColumns: Record<number, string> = {
+  1: 'grid-cols-1',
+  2: 'grid-cols-2',
+  3: 'grid-cols-3',
+  4: 'grid-cols-2 xl:grid-cols-4',
+};
+
+function DesktopCategory({ config, ventures }: { config: CategoryConfig; ventures: Venture[] }) {
   const rowRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    if (!rowRef.current) return;
-    const label = rowRef.current.querySelector('.cat-label');
-    const cards = rowRef.current.querySelectorAll('.venture-card');
-    gsap.set(label, { x: -15, opacity: 0 });
-    gsap.set(cards, { x: 20, opacity: 0 });
+    if (!rowRef.current || reduceMotion) return;
+    const cards = rowRef.current.querySelectorAll('.venture-card > *');
+    gsap.set(cards, { y: 14, opacity: 0 });
     ScrollTrigger.create({
       trigger: rowRef.current,
-      start: 'top 85%',
+      start: 'top 82%',
       once: true,
       onEnter: () => {
-        const tl = gsap.timeline();
-        if (label) tl.to(label, { x: 0, opacity: 1, duration: 1, ease: 'power2.out', clearProps: 'transform,opacity' });
-        if (cards.length) {
-          tl.to(cards, { x: 0, opacity: 1, duration: 0.9, stagger: 0.18, ease: 'power2.out', clearProps: 'transform,opacity' }, '-=0.6');
-        }
+        gsap.to(cards, { y: 0, opacity: 1, duration: 0.7, stagger: 0.035, ease: 'power2.out', clearProps: 'transform,opacity' });
       },
     });
   }, { scope: rowRef });
 
   return (
-    <div ref={rowRef} className="flex flex-row">
-      <div className={`cat-label flex-shrink-0 pr-4 self-center w-[170px]`}>
-        <CategoryLabel config={config} />
+    <div ref={rowRef} className="flex h-full flex-col">
+      <div className="flex pb-5">
+        <CategoryHeading config={config} count={ventures.length} />
       </div>
-      <div className="flex-1 flex flex-wrap items-stretch gap-x-4 gap-y-2 ml-6 pl-6 border-l-2 border-gold/30 shadow-[inset_2px_0_12px_rgba(201,147,94,0.08)]">
-        {ventures.map((v) => (
-          <VentureCard key={v.id} venture={v} compact={compact} />
-        ))}
-      </div>
+      <CardGrid ventures={ventures} columns={desktopColumns[Math.min(ventures.length, 4)]} />
     </div>
   );
 }
@@ -198,41 +223,27 @@ function MobileCategory({ config, ventures, index }: { config: CategoryConfig; v
       el.style.height = 'auto';
       const h = el.offsetHeight;
       el.style.height = '0px';
-      gsap.to(el, { height: h, opacity: 1, duration: 0.4, ease: 'power2.out', onComplete: () => { el.style.height = 'auto'; } });
+      gsap.to(el, { height: h, opacity: 1, duration: reduceMotion ? 0 : 0.4, ease: 'power2.out', onComplete: () => { el.style.height = 'auto'; } });
     } else {
-      gsap.to(el, { height: 0, opacity: 0, duration: 0.3, ease: 'power2.in', onComplete: () => setOpen(false) });
+      gsap.to(el, { height: 0, opacity: 0, duration: reduceMotion ? 0 : 0.3, ease: 'power2.in', onComplete: () => setOpen(false) });
     }
   };
 
   return (
-    <div className="py-6">
+    <div className="border-t border-hairline">
       <button
         onClick={toggle}
         aria-expanded={open}
         aria-controls={panelId}
-        className="w-full flex items-center justify-between py-3 px-4 rounded-lg border border-white/[0.06] hover:border-gold/20 hover:bg-white/[0.02] transition-all"
+        className="flex w-full items-center gap-5 py-6 text-left"
       >
-        <CategoryLabel config={config} />
-        <ChevronDown className={`w-5 h-5 text-gold/80 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+        <CategoryHeading config={config} count={ventures.length} />
+        <ChevronDown className={`h-5 w-5 flex-shrink-0 text-gold transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
       </button>
       <div id={panelId} ref={contentRef} className="overflow-hidden" style={index === 0 ? undefined : { height: 0, opacity: 0 }}>
-        <div className="space-y-1 pt-3">
-          {ventures.map((v) => (
-            <VentureCard key={v.id} venture={v} />
-          ))}
-        </div>
+        {/* No bottom rule here: the next category's top rule closes the grid */}
+        <CardGrid ventures={ventures} columns="grid-cols-1 sm:grid-cols-2" closed={false} />
       </div>
-    </div>
-  );
-}
-
-function CopperRule() {
-  return (
-    <div className="relative h-px mx-8" aria-hidden="true">
-      <div
-        className="absolute inset-0"
-        style={{ background: 'linear-gradient(90deg, transparent 0%, rgba(201,147,94,0.2) 20%, rgba(201,147,94,0.35) 50%, rgba(201,147,94,0.2) 80%, transparent 100%)' }}
-      />
     </div>
   );
 }
@@ -266,26 +277,20 @@ export default function PortfolioSplit() {
   return (
     <div>
       {/* Desktop */}
-      <div className="hidden lg:block">
-        {desktopGroups.map((group, i) => (
-          <div key={group.map((c) => c.config.id).join('+')}>
-            <div className={`py-10 ${group.length > 1 ? 'grid grid-cols-2 gap-10' : ''}`}>
-              {group.map((cat) => (
-                <DesktopCategory key={cat.config.id} config={cat.config} ventures={cat.ventures} compact={group.length > 1} />
-              ))}
-            </div>
-            {i < desktopGroups.length - 1 && <CopperRule />}
+      <div className="hidden space-y-16 lg:block">
+        {desktopGroups.map((group) => (
+          <div key={group.map((c) => c.config.id).join('+')} className={group.length > 1 ? 'grid grid-cols-2 gap-10' : ''}>
+            {group.map((cat) => (
+              <DesktopCategory key={cat.config.id} config={cat.config} ventures={cat.ventures} />
+            ))}
           </div>
         ))}
       </div>
 
       {/* Mobile / tablet */}
-      <div className="lg:hidden">
+      <div className="border-b border-hairline lg:hidden">
         {categories.map((cat, i) => (
-          <div key={cat.config.id}>
-            <MobileCategory config={cat.config} ventures={cat.ventures} index={i} />
-            {i < categories.length - 1 && <CopperRule />}
-          </div>
+          <MobileCategory key={cat.config.id} config={cat.config} ventures={cat.ventures} index={i} />
         ))}
       </div>
 

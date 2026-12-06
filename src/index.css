@@ -38,8 +38,25 @@
 }
 
 @layer base {
+  html {
+    background-color: #0c0c0c;
+  }
+
   body {
     @apply antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(201, 147, 94, 0.35);
+    color: #fff;
+  }
+
+  /* One visible keyboard focus style for the whole site */
+  :focus-visible {
+    outline: 2px solid #E8C896;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
   /* Prevent scroll when modal is open */
@@ -48,7 +65,51 @@
   }
 }
 
+@layer components {
+  /* Page shell — every homepage section shares the same left and right edge */
+  .shell {
+    @apply mx-auto w-full max-w-[1240px] px-6 sm:px-8 lg:px-10;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply text-[12px] font-medium uppercase tracking-[0.2em] text-gold;
+  }
+
+  .display-title {
+    @apply font-display font-semibold text-paper;
+    font-size: clamp(2rem, 1.35rem + 2.5vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  .btn {
+    @apply inline-flex flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3.5 text-[14px] font-semibold transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply btn bg-gold text-[#14100b] hover:bg-gold-light hover:shadow-[0_10px_30px_-10px_rgba(201,147,94,0.6)];
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/15 text-paper hover:border-gold/60 hover:text-gold-light;
+  }
+}
+
 @layer utilities {
+  /* Fine film grain, keeps large dark gradients from banding */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
   .logo-blend {
     mix-blend-mode: multiply;
     filter: contrast(1.1) brightness(1.1);
@@ -200,7 +261,173 @@
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(90deg, rgba(20, 20, 32, 0.3) 25%, rgba(20, 20, 32, 0.5) 50%, rgba(20, 20, 32, 0.3) 75%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.04) 75%);
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+/* Respect reduced-motion: no looping or entrance animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hero globe: the route draws once on load, each office pings quietly */
+.corridor-route {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: corridor-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.9s forwards;
+}
+@keyframes corridor-draw {
+  to { stroke-dashoffset: 0; }
+}
+.corridor-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: corridor-ping 4.5s ease-out 3s infinite;
+}
+@keyframes corridor-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  45%, 100% { transform: scale(3); opacity: 0; }
+}
+
+/* Investor CTA — orbiting rim light at rest, copper fill and arrow hand-over on hover */
+@property --cta-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.cta-investor {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: 0.72rem 1.15rem 0.72rem 1.35rem;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #F1D9AE;
+  background: rgba(201, 147, 94, 0.07);
+  box-shadow: 0 0 0 0 rgba(201, 147, 94, 0);
+  transition: color 0.35s ease 0.08s, box-shadow 0.5s ease, transform 0.25s ease;
+}
+
+/* Rim: a soft copper ring with one bright point travelling around it */
+.cta-investor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--cta-angle),
+    rgba(201, 147, 94, 0.38) 0deg,
+    rgba(201, 147, 94, 0.38) 235deg,
+    #FFF1D2 315deg,
+    rgba(201, 147, 94, 0.38) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: cta-orbit 4.5s linear infinite;
+}
+
+/* Fill: sweeps in from the left on hover and focus */
+.cta-investor::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(100deg, #C9935E 0%, #EBCB98 52%, #D3A26D 100%);
+  transform: translateX(-102%);
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cta-investor:hover,
+.cta-investor:focus-visible {
+  color: #14100b;
+  box-shadow: 0 12px 34px -12px rgba(201, 147, 94, 0.75);
+}
+
+.cta-investor:hover::after,
+.cta-investor:focus-visible::after {
+  transform: translateX(0);
+}
+
+.cta-investor:active {
+  transform: scale(0.97);
+}
+
+.cta-investor__arrow {
+  position: relative;
+  display: inline-flex;
+  height: 1rem;
+  width: 1rem;
+  overflow: hidden;
+}
+
+.cta-investor__arrow > svg {
+  flex-shrink: 0;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.cta-investor__arrow > svg:last-child {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-130%);
+}
+
+.cta-investor:hover .cta-investor__arrow > svg:first-child,
+.cta-investor:focus-visible .cta-investor__arrow > svg:first-child {
+  transform: translateX(130%);
+}
+
+.cta-investor:hover .cta-investor__arrow > svg:last-child,
+.cta-investor:focus-visible .cta-investor__arrow > svg:last-child {
+  transform: translateX(0);
+}
+
+@keyframes cta-orbit {
+  to { --cta-angle: 360deg; }
+}
+
+/* Standalone version for the investor band and /register */
+.cta-investor--xl {
+  padding: 1.05rem 1.5rem 1.05rem 1.85rem;
+  font-size: 15px;
+  gap: 0.75rem;
+}
+
+/* Solid version: the primary action on /register starts filled and brightens on hover */
+.cta-investor--solid {
+  color: #14100b;
+}
+.cta-investor--solid::after {
+  transform: translateX(0);
+  transition: filter 0.3s ease;
+}
+.cta-investor--solid:hover::after,
+.cta-investor--solid:focus-visible::after {
+  filter: brightness(1.08);
+}
+
+/* Larger version for the mobile menu */
+.cta-investor--lg {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  font-size: 15px;
 }

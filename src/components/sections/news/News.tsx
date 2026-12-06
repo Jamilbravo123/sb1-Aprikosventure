@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger } from '../../../lib/gsap';
-import { ExternalLink } from 'lucide-react';
+import { gsap, ScrollTrigger, reduceMotion } from '../../../lib/gsap';
+import { ArrowUpRight } from 'lucide-react';
 import { useNews } from '../../../hooks/useNews';
-import NewsHeader from './NewsHeader';
+import SectionHeader from '../../common/SectionHeader';
 import NewsSkeleton from './NewsSkeleton';
 import type { NewsItem } from '../../../types/news';
 
@@ -42,65 +42,68 @@ function SourceLink({ url }: { url?: string }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 text-gold/60 hover:text-gold text-xs font-medium transition-colors"
+      className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-gold transition-colors hover:text-gold-light"
     >
-      Source <ExternalLink className="w-3 h-3" />
+      Source <ArrowUpRight className="h-3.5 w-3.5" />
     </a>
   );
 }
 
-function FeaturedCard({ item }: { item: NewsItem }) {
+// Venture and date, stacked — the left-hand column of the feed
+function Meta({ item, className = '' }: { item: NewsItem; className?: string }) {
   const venture = getVentureName(item.title);
   return (
-    <article className="news-card group relative rounded-2xl border border-white/[0.06] p-10 lg:p-12 transition-all duration-500 hover:border-gold/20 hover:-translate-y-1 hover:shadow-[0_12px_48px_rgba(201,147,94,0.08)] overflow-hidden featured-pulse">
-      {/* Subtle radial glow behind */}
-      <div className="absolute inset-0 rounded-2xl" style={{
-        background: 'radial-gradient(ellipse at 30% 50%, rgba(201,147,94,0.04) 0%, transparent 70%)',
-      }} />
-      <div className="relative z-10">
-        <div className="flex items-center gap-2 mb-6">
-          {venture && <span className="text-gold text-[11px] font-semibold tracking-wider uppercase">{venture}</span>}
-          {venture && <span className="text-[#333]">·</span>}
-          <time className="text-xs text-[#808080]">{formatDate(item.published_at)}</time>
-        </div>
-        <h3 className="font-display text-2xl lg:text-[32px] font-bold text-white mb-5 group-hover:text-gold-light transition-colors leading-tight shimmer-text">
+    <div className={className}>
+      {venture && <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-gold">{venture}</p>}
+      <time dateTime={item.published_at} className="mt-1.5 block text-[13.5px] tabular-nums text-ash">
+        {formatDate(item.published_at)}
+      </time>
+    </div>
+  );
+}
+
+function FeaturedCard({ item }: { item: NewsItem }) {
+  return (
+    <article className="news-card grid gap-x-10 gap-y-5 lg:grid-cols-12">
+      <Meta item={item} className="lg:col-span-3" />
+      <div className={item.image_url ? 'lg:col-span-5' : 'lg:col-span-9'}>
+        <h3
+          className="max-w-[22ch] font-display font-semibold text-paper"
+          style={{ fontSize: 'clamp(1.7rem, 1.2rem + 1.9vw, 2.6rem)', lineHeight: 1.12, letterSpacing: '-0.012em' }}
+        >
           {item.title}
         </h3>
-        <p className="text-[16px] text-[#888] leading-[1.8] mb-5 max-w-[700px]">
-          {item.summary}
-        </p>
-        <SourceLink url={item.url} />
+        <p className="mt-5 max-w-[60ch] text-[17px] leading-[1.7] text-mist">{item.summary}</p>
+        <div className="mt-5">
+          <SourceLink url={item.url} />
+        </div>
       </div>
+      {item.image_url && (
+        <div className="aspect-[4/3] overflow-hidden rounded-md border border-hairline lg:col-span-4">
+          <img src={item.image_url} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
+        </div>
+      )}
     </article>
   );
 }
 
 function SecondaryCard({ item }: { item: NewsItem }) {
-  const venture = getVentureName(item.title);
   return (
-    <article className="news-card group rounded-xl bg-[#141420]/30 border border-white/[0.04] p-5 sm:p-7 transition-all duration-400 hover:border-gold/15 hover:bg-[#141420]/50 hover:-translate-y-1">
+    <article className="news-card group">
       {item.image_url && (
-        <div className="-mx-5 -mt-5 sm:-mx-7 sm:-mt-7 mb-5 aspect-[16/9] overflow-hidden rounded-t-xl">
+        <div className="mb-6 aspect-[16/9] overflow-hidden rounded-md border border-hairline bg-white/[0.03]">
           <img
             src={item.image_url}
-            alt={item.title}
+            alt=""
             loading="lazy"
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           />
         </div>
       )}
-      <div className="flex items-center gap-2 mb-3 sm:mb-4">
-        {venture && <span className="text-gold text-[10px] font-semibold tracking-wider uppercase">{venture}</span>}
-        {venture && <span className="text-[#333]">·</span>}
-        <time className="text-[11px] text-[#808080]">{formatDate(item.published_at)}</time>
-      </div>
-      <h3 className="text-[16px] sm:text-[18px] font-semibold text-white mb-2 sm:mb-3 group-hover:text-gold-light transition-colors leading-snug">
-        {item.title}
-      </h3>
-      <p className="hidden sm:block text-[14px] text-[#999] leading-[1.7]">
-        {item.summary}
-      </p>
-      <div className="mt-3 sm:mt-4">
+      <Meta item={item} />
+      <h3 className="mt-4 max-w-[30ch] text-[20px] font-semibold leading-snug text-paper sm:text-[22px]">{item.title}</h3>
+      <p className="mt-3 hidden max-w-[56ch] text-[15.5px] leading-[1.65] text-mist sm:block">{item.summary}</p>
+      <div className="mt-4">
         <SourceLink url={item.url} />
       </div>
     </article>
@@ -108,32 +111,15 @@ function SecondaryCard({ item }: { item: NewsItem }) {
 }
 
 function CompactItem({ item }: { item: NewsItem }) {
-  const venture = getVentureName(item.title);
   return (
-    <article className="news-card group flex items-start gap-3 sm:gap-5 py-4 sm:py-5 border-b border-white/[0.04] last:border-b-0 transition-all duration-300 hover:bg-white/[0.01] hover:px-3 hover:-mx-3 rounded-lg">
-      {/* Timeline dot + date */}
-      <div className="flex flex-col items-center flex-shrink-0 w-[70px] sm:w-[85px] pt-1">
-        <time className="text-[10px] sm:text-[11px] text-[#808080] whitespace-nowrap">
-          {formatDate(item.published_at)}
-        </time>
-      </div>
-
-      {/* Vertical line */}
-      <div className="w-px self-stretch bg-gradient-to-b from-gold/20 via-gold/10 to-transparent flex-shrink-0 relative">
-        <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-gold/40" />
-      </div>
-
-      {/* Content */}
-      <div className="flex-1 pb-1">
-        <div className="flex items-center gap-2 mb-1">
-          {venture && <span className="text-gold text-[10px] font-semibold tracking-wider uppercase">{venture}</span>}
+    <article className="news-card grid gap-x-10 gap-y-3 border-t border-hairline py-7 lg:grid-cols-12">
+      <Meta item={item} className="lg:col-span-3" />
+      <div className="lg:col-span-9">
+        <h3 className="text-[17px] font-semibold leading-snug text-paper sm:text-[18px]">{item.title}</h3>
+        <p className="mt-2 hidden max-w-[78ch] text-[15px] leading-[1.65] text-mist sm:block">{item.summary}</p>
+        <div className="mt-3 empty:hidden">
+          <SourceLink url={item.url} />
         </div>
-        <h4 className="text-[14px] sm:text-[15px] font-semibold text-white group-hover:text-gold-light transition-colors leading-snug">
-          {item.title}
-        </h4>
-        <p className="hidden sm:block text-[12px] text-[#999] leading-relaxed mt-1.5">
-          {item.summary}
-        </p>
       </div>
     </article>
   );
@@ -144,21 +130,20 @@ export default function News() {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    if (!sectionRef.current || loading) return;
+    if (!sectionRef.current || loading || reduceMotion) return;
 
     const cards = sectionRef.current.querySelectorAll('.news-card');
-    gsap.set(cards, { y: 20, opacity: 0 });
+    gsap.set(cards, { y: 16, opacity: 0 });
 
-    ScrollTrigger.create({
-      trigger: sectionRef.current,
-      start: 'top 85%',
+    ScrollTrigger.batch(cards, {
+      start: 'top 88%',
       once: true,
-      onEnter: () => {
-        gsap.to(cards, {
+      onEnter: (batch) => {
+        gsap.to(batch, {
           y: 0,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.12,
+          duration: 0.7,
+          stagger: 0.08,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
         });
@@ -173,9 +158,14 @@ export default function News() {
   const compact = news.slice(3);
 
   return (
-    <section id="news" className="py-16 sm:py-24 bg-[#0c0c0c]">
-      <div className="mx-auto max-w-[1100px] px-6">
-        <NewsHeader />
+    <section id="news" className="section bg-dark-primary">
+      <div className="shell">
+        <SectionHeader
+          label="Updates"
+          title="News & Milestones"
+          lede="Licenses, launches and partnerships across the portfolio."
+          className="mb-14 lg:mb-20"
+        />
         {loading ? (
           <NewsSkeleton />
         ) : news.length > 0 ? (
@@ -183,7 +173,7 @@ export default function News() {
             {featured && <FeaturedCard item={featured} />}
 
             {secondary.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+              <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-14 border-t border-hairline pt-14 md:grid-cols-2 lg:mt-16 lg:pt-16">
                 {secondary.map((item) => (
                   <SecondaryCard key={item.id} item={item} />
                 ))}
@@ -191,7 +181,7 @@ export default function News() {
             )}
 
             {compact.length > 0 && (
-              <div className="mt-10 pt-6 border-t border-white/[0.06]">
+              <div className="mt-14 border-b border-hairline lg:mt-16">
                 {compact.map((item) => (
                   <CompactItem key={item.id} item={item} />
                 ))}

@@ -3,9 +3,10 @@ import { useNavigate, useLocation } from 'react-router-dom';
 interface NavLinkProps {
   href: string;
   children: React.ReactNode;
+  active?: boolean;
 }
 
-export default function NavLink({ href, children }: NavLinkProps) {
+export default function NavLink({ href, children, active = false }: NavLinkProps) {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -39,9 +40,18 @@ export default function NavLink({ href, children }: NavLinkProps) {
     <a
       href={href}
       onClick={scrollToSection}
-      className="text-sm font-medium leading-6 text-slate-300 hover:text-gold transition-colors px-3 py-2"
+      aria-current={active ? 'location' : undefined}
+      className={`group relative px-1 py-2 text-[14px] font-medium transition-colors hover:text-paper ${
+        active ? 'text-paper' : 'text-mist'
+      }`}
     >
       {children}
+      <span
+        aria-hidden="true"
+        className={`absolute inset-x-1 -bottom-0.5 h-px origin-left bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100 ${
+          active ? 'scale-x-100' : 'scale-x-0'
+        }`}
+      />
     </a>
   );
 }

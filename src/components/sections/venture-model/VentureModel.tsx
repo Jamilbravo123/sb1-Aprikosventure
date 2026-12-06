@@ -1,78 +1,66 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap } from '../../../lib/gsap';
+import { gsap, reduceMotion } from '../../../lib/gsap';
+import SectionHeader from '../../common/SectionHeader';
 import { modelSteps } from './venture-model.data';
 import TimelineStep from './TimelineStep';
+
 export default function VentureModel() {
   const sectionRef = useRef<HTMLElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    if (!sectionRef.current || !lineRef.current) return;
+    if (!sectionRef.current || !lineRef.current || reduceMotion) return;
 
+    // The copper line draws across the three steps as the section scrolls in
     gsap.fromTo(lineRef.current,
       { scaleX: 0 },
       {
         scaleX: 1,
         ease: 'none',
         scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 70%',
-          end: 'top 30%',
+          trigger: lineRef.current,
+          start: 'top 85%',
+          end: 'top 45%',
           scrub: true,
         },
       },
     );
 
-    const dots = sectionRef.current.querySelectorAll('.timeline-dot');
-    const steps = sectionRef.current.querySelectorAll('.timeline-step');
-
-    gsap.from(dots, {
+    gsap.from(sectionRef.current.querySelectorAll('.timeline-dot'), {
       scale: 0,
       duration: 0.5,
       stagger: 0.2,
       ease: 'back.out(2)',
       scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 60%',
-      },
-    });
-
-    gsap.from(steps, {
-      y: 20,
-      opacity: 0,
-      duration: 0.6,
-      stagger: 0.15,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 60%',
+        trigger: lineRef.current,
+        start: 'top 75%',
       },
     });
   }, { scope: sectionRef });
 
   return (
-    <section ref={sectionRef} className="py-16 sm:py-24 bg-[#0c0c0c] relative overflow-hidden">
-      <div className="max-w-[1100px] mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
-          <p className="text-gold text-[11px] tracking-[4px] uppercase mb-3.5">How We Work</p>
-          <h2 className="font-display text-4xl font-bold mb-3.5 text-white">One Playbook, Every Venture</h2>
-          <p className="text-[#999] text-[15px] max-w-[460px] mx-auto leading-relaxed">
-            We co-found, get licensed and operate alongside each company until it can scale on its own.
-          </p>
-        </div>
+    <section ref={sectionRef} className="section bg-dark-primary">
+      <div className="shell">
+        <SectionHeader
+          label="How We Work"
+          title="One Playbook, Every Venture"
+          lede="We co-found, get licensed and operate alongside each company until it can scale on its own."
+          className="mb-14 lg:mb-20"
+        />
 
-        <div className="flex flex-col md:flex-row items-start relative px-5">
+        <div className="relative">
+          <div className="absolute inset-x-0 top-0 hidden h-px bg-hairline md:block" aria-hidden="true" />
           <div
             ref={lineRef}
-            className="absolute top-[28px] left-5 right-5 h-0.5 origin-left hidden md:block"
-            style={{
-              background: 'linear-gradient(90deg, rgba(201,147,94,0.1), rgba(201,147,94,0.4), rgba(201,147,94,0.4), rgba(201,147,94,0.1))',
-            }}
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 hidden h-px origin-left bg-gradient-to-r from-gold-light via-gold to-gold/30 md:block"
           />
-          {modelSteps.map((step) => (
-            <TimelineStep key={step.number} step={step} />
-          ))}
+          <ol className="grid md:grid-cols-3 md:gap-x-10">
+            {modelSteps.map((step) => (
+              <TimelineStep key={step.number} step={step} />
+            ))}
+          </ol>
         </div>
       </div>
     </section>

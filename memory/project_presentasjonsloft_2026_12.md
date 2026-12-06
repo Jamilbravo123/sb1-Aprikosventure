@@ -19,8 +19,10 @@ konsistens, ikke stil». Gjort, i prioritert rekkefølge:
 - Kategorier med ett venture hver (PropTech + Brands) deler én rad på desktop (`groupForDesktop`).
 - Bevispunktene er hentet fra eksisterende data/nyheter — legg aldri inn bevis som ikke kan dokumenteres.
 
-**Hero:** bevislinje «MiCA-notified token · Listed on NBX · MDR-certified devices · BaFin tied agent»
-(`PROOF_POINTS` i `HeroContent.tsx`) — skal alltid matche det kortene sier. Skrivemaskinen starter med «CO-FOUND»
+**Hero:** bevislinje «MiCA-notified token (Venturetoken) · Licensed distributor, Punjab (Mashwara MED · Pakistan) ·
+MDR-certified devices (Aprikos Medical) · BaFin tied agent (ShippingX)» (`PROOF_POINTS` i `HeroProof.tsx`) — skal alltid
+matche det kortene sier. Jamil 2026-12-06: Pakistan-lisensen skal med, og samme selskap skal ikke stå to ganger
+(«Listed on NBX» ble byttet ut). Skrivemaskinen starter med «CO-FOUND»
 ferdig skrevet (aldri tom boks). Scroll-indikatoren er fjernet.
 
 **Tekst:** generiske fraser byttet ut (VentureModel «One Playbook, Every Venture», portefølje-, team-, nyhets- og

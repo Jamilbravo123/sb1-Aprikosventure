@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { useNavigate } from 'react-router-dom';
 import { X } from 'lucide-react';
+import InvestorCta from '../InvestorCta';
 
 interface NavLink {
   href: string;
@@ -15,7 +15,6 @@ interface MobileMenuProps {
 }
 
 export default function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) {
-  const navigate = useNavigate();
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -33,11 +32,11 @@ export default function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) 
     <div className="lg:hidden fixed inset-0 z-[100] flex flex-col" style={{ backgroundColor: '#0c0c0c' }}>
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b border-white/[0.06]">
-        <h2 className="text-lg font-semibold text-white">Menu</h2>
+        <h2 className="eyebrow">Menu</h2>
         <button
           onClick={onClose}
           aria-label="Close menu"
-          className="rounded-lg p-2 text-slate-400 hover:text-gold transition-colors"
+          className="rounded-lg p-2 text-mist hover:text-gold transition-colors"
         >
           <X className="h-6 w-6" />
         </button>
@@ -48,7 +47,7 @@ export default function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) 
         {links.map(({ href, label }) => (
           <button
             key={href}
-            className="text-left py-4 text-2xl font-display font-bold text-white hover:text-gold transition-colors border-b border-white/[0.04] last:border-b-0"
+            className="border-b border-hairline py-5 text-left font-display text-[28px] font-semibold text-paper transition-colors hover:text-gold-light"
             onClick={() => {
               onClose();
               const element = document.querySelector(href);
@@ -66,23 +65,12 @@ export default function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) 
           </button>
         ))}
         {/* Investor CTA */}
-        <button
-          className="mt-4 py-4 text-center text-sm font-medium tracking-widest uppercase transition-colors"
-          style={{ color: '#C9935E', borderTop: '1px solid rgba(255,255,255,0.06)' }}
-          onClick={() => {
-            onClose();
-            navigate('/register');
-          }}
-        >
-          Investor Pre-Registration →
-        </button>
+        <InvestorCta className="cta-investor--lg mt-8" onClick={onClose} />
       </nav>
 
       {/* Footer */}
       <div className="p-6 text-center">
-        <p className="text-[#444] text-xs tracking-wider uppercase">
-          Regulated Industries · Oslo | Berlin | Lahore
-        </p>
+        <p className="text-[12px] text-ash">Oslo, Berlin and Lahore</p>
       </div>
     </div>,
     document.body

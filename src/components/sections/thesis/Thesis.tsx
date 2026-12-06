@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap } from '../../../lib/gsap';
-import brochureImg from '../../../assets/images/hero/brochure-picture.webp';
+import { gsap, reduceMotion } from '../../../lib/gsap';
+import SectionHeader from '../../common/SectionHeader';
 
 const partners: { name: string; note: string; logo?: string; url?: string }[] = [
   { name: 'NBX', note: 'Nayapaisa · JV signed', logo: '/social/nbx-logo.svg', url: 'https://nbx.com' },
@@ -19,7 +19,7 @@ export default function Thesis() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    if (!sectionRef.current) return;
+    if (!sectionRef.current || reduceMotion) return;
 
     // Counter animation
     const counters = sectionRef.current.querySelectorAll('.stat-num');
@@ -29,11 +29,11 @@ export default function Thesis() {
       const obj = { val: 0 };
       gsap.to(obj, {
         val: target,
-        duration: 2,
+        duration: 1.6,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: el,
-          start: 'top 85%',
+          start: 'top 88%',
           once: true,
         },
         onUpdate: () => {
@@ -41,87 +41,80 @@ export default function Thesis() {
         },
       });
     });
-
-    // Fade in content
-    gsap.from(sectionRef.current.querySelectorAll('.thesis-animate'), {
-      y: 20,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.1,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top 65%',
-      },
-    });
   }, { scope: sectionRef });
 
   return (
-    <section ref={sectionRef} id="about" className="py-16 sm:py-24 bg-[#0c0c0c] relative overflow-hidden">
-      {/* Subtle background image — hidden on mobile */}
-      <div
-        className="absolute inset-0 opacity-[0.15] hidden sm:block"
-        style={{
-          backgroundImage: `url(${brochureImg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center 75%',
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0c0c0c] via-transparent to-[#0c0c0c]" />
-      <div className="max-w-[1100px] mx-auto px-6 text-center relative z-10">
-        <h2 className="thesis-animate text-gold text-[11px] font-normal tracking-[4px] uppercase mb-6">
-          Why Aprikos Venture
-        </h2>
-        <p className="thesis-animate text-[#999] text-base leading-[1.8] max-w-[600px] mx-auto mb-10">
-          We focus on building companies where technology, capital, and emerging markets
-          intersect. From AI and digital health to blockchain infrastructure and new
-          digital economies. Our cross-border model connects Nordic precision with
-          South Asian scale.
-        </p>
+    <section ref={sectionRef} id="about" className="section bg-dark-primary">
+      <div className="shell">
+        {/* The label is the section heading; the statement below carries the weight */}
+        <SectionHeader label="Why Aprikos Venture" />
 
-        {/* TODO: Add founder image once photo is confirmed */}
+        <div className="mt-10 grid gap-y-14 lg:mt-12 lg:grid-cols-12 lg:gap-x-10">
+          <div className="lg:col-span-7">
+            <p
+              className="font-display text-paper"
+              style={{ fontSize: 'clamp(1.6rem, 1.05rem + 2vw, 2.6rem)', lineHeight: 1.2, letterSpacing: '-0.01em' }}
+            >
+              We focus on building companies where technology, capital, and emerging markets intersect.
+            </p>
+            <p className="mt-8 max-w-[54ch] text-[17px] leading-[1.7] text-mist">
+              From AI and digital health to blockchain infrastructure and new digital economies. Our cross-border model
+              connects Nordic precision with South Asian scale.
+            </p>
+          </div>
 
-        <div className="thesis-animate grid grid-cols-3 gap-6 sm:gap-12 max-w-[760px] mx-auto">
-          {stats.map((s) => (
-            <div key={s.label} className="text-center">
+          <dl className="lg:col-span-4 lg:col-start-9">
+            {stats.map((s) => (
               <div
-                className="stat-num text-[28px] font-bold text-gold font-body"
-                data-value={s.value}
-                data-suffix={s.suffix || ''}
+                key={s.label}
+                className="flex items-baseline justify-between gap-6 border-b border-hairline py-6 first:border-t lg:first:border-t-0 lg:first:pt-0"
               >
-                {s.value}{s.suffix || ''}
+                <dt className="order-2 text-[14px] text-mist">{s.label}</dt>
+                <dd
+                  className="stat-num order-1 font-display text-[56px] font-medium leading-none lining-nums tabular-nums text-gold-light sm:text-[68px]"
+                  data-value={s.value}
+                  data-suffix={s.suffix || ''}
+                >
+                  {s.value}{s.suffix || ''}
+                </dd>
               </div>
-              <div className="text-[#808080] text-[10px] tracking-[2px] uppercase mt-1">{s.label}</div>
-            </div>
-          ))}
+            ))}
+          </dl>
         </div>
 
-        <div className="thesis-animate mt-14 sm:mt-16">
-          <p className="text-[#808080] text-[10px] tracking-[3px] uppercase mb-6">Partners</p>
-          <div className="flex flex-wrap items-start justify-center gap-x-12 gap-y-6">
-            {partners.map((p) => (
-              <a
-                key={p.name}
-                href={p.url}
-                target={p.url ? '_blank' : undefined}
-                rel={p.url ? 'noopener noreferrer' : undefined}
-                className="group flex flex-col items-center gap-2"
-              >
-                {p.logo ? (
-                  <img
-                    src={p.logo}
-                    alt={p.name}
-                    className="h-6 w-auto object-contain opacity-70 group-hover:opacity-100 transition-opacity"
-                  />
-                ) : (
-                  <span className="h-6 flex items-center text-[15px] font-semibold tracking-wide text-white/70 group-hover:text-white transition-colors">
-                    {p.name}
-                  </span>
-                )}
-                <span className="text-[10px] tracking-[1.5px] uppercase text-[#808080]">{p.note}</span>
-              </a>
-            ))}
-          </div>
+        <div className="mt-16 grid gap-y-8 lg:mt-24 lg:grid-cols-12 lg:gap-x-10">
+          <p className="text-[14px] text-ash lg:col-span-3">Partners</p>
+          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-3 lg:col-span-9">
+            {partners.map((p) => {
+              const body = (
+                <>
+                  {p.logo ? (
+                    <img
+                      src={p.logo}
+                      alt={p.name}
+                      className="h-6 w-auto object-contain opacity-80 transition-opacity group-hover:opacity-100"
+                    />
+                  ) : (
+                    <span className="flex h-6 items-center text-[16px] font-semibold tracking-wide text-paper/80 transition-colors group-hover:text-paper">
+                      {p.name}
+                    </span>
+                  )}
+                  <span className="text-[13px] text-ash">{p.note}</span>
+                </>
+              );
+              return (
+                <li key={p.name}>
+                  {p.url ? (
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="group flex flex-col items-start gap-3">
+                      {body}
+                    </a>
+                  ) : (
+                    <div className="group flex flex-col items-start gap-3">{body}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>
